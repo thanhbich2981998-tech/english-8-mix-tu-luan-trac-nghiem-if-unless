@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English 8 Rewrite Master - 200 Câu Ôn Tập</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Nunito for friendly, crisp readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        navBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        okGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        errCoral: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        noteAmber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Tactile Button & Card Styling */
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-3d {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 0 #cbd5e1, 0 15px 25px -5px rgba(15, 23, 42, 0.08);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-3d {
+            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            top: 0;
+            user-select: none;
+        }
+        .btn-3d:active:not(:disabled) {
+            top: 4px;
+            box-shadow: 0 0px 0 transparent !important;
+        }
+        .btn-3d:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 0 #1d4ed8;
+            border: 1px solid #60a5fa;
+        }
+        .btn-green {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            box-shadow: 0 4px 0 #15803d;
+            border: 1px solid #4ade80;
+        }
+        .btn-coral {
+            background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+            color: white;
+            box-shadow: 0 4px 0 #be123c;
+            border: 1px solid #fb7185;
+        }
+        .btn-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            color: #451a03;
+            box-shadow: 0 4px 0 #b45309;
+            border: 1px solid #fde68a;
+        }
+        .btn-white {
+            background: #ffffff;
+            color: #334155;
+            box-shadow: 0 4px 0 #cbd5e1;
+            border: 2px solid #e2e8f0;
+        }
+
+        .option-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 0 #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.12s ease;
+            cursor: pointer;
+        }
+        .option-card:hover:not(.locked) {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .option-card:active:not(.locked) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #cbd5e1;
+        }
+        .option-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 4px 0 #2563eb;
+        }
+        .option-card.correct {
+            border-color: #16a34a !important;
+            background: #f0fdf4 !important;
+            box-shadow: 0 4px 0 #16a34a !important;
+            color: #14532d;
+        }
+        .option-card.wrong {
+            border-color: #e11d48 !important;
+            background: #fff1f2 !important;
+            box-shadow: 0 4px 0 #e11d48 !important;
+            color: #881337;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- TOP HEADER & CONTROLS -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-200 px-3 py-2.5 shadow-sm">
+        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand & Category Selector -->
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-display font-black text-lg shadow-sm">
+                    E8
+                </div>
+                <div>
+                    <select id="categorySelect" onchange="changeCategory(this.value)" class="font-display font-extrabold text-sm sm:text-base text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+                        <option value="ALL">Tất cả (200 câu)</option>
+                        <option value="1">Dạng 1: OR → IF (50 câu)</option>
+                        <option value="2">Dạng 2: OR → UNLESS (50 câu)</option>
+                        <option value="3">Dạng 3: IF → UNLESS (50 câu)</option>
+                        <option value="4">Dạng 4: UNLESS → IF (50 câu)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Action Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Mode Toggle Pill -->
+                <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center">
+                    <button id="btnModeMCQ" onclick="setMode('MCQ')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm">
+                        <i class="fa-solid fa-list-check mr-1"></i>Trắc nghiệm
+                    </button>
+                    <button id="btnModeWrite" onclick="setMode('WRITE')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-pen-nib mr-1"></i>Tự luận
+                    </button>
+                </div>
+
+                <!-- Stats / Review Modal Button -->
+                <button onclick="openStatsModal()" title="Thống kê & Ôn tập" class="btn-3d btn-amber px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span class="hidden sm:inline">Kết quả</span>
+                    <span id="headerScoreBadge" class="bg-white/80 text-amber-900 px-1.5 py-0.2 rounded-md text-xs">0/200</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN PRACTICE WORKSPACE -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-3 py-3 sm:py-5 flex flex-col justify-center">
+        
+        <!-- Progress & Question Meta Bar -->
+        <div class="mb-3">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5 px-1">
+                <span id="typeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
+                    Dạng 1: OR → IF
+                </span>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleFormulaDrawer()" class="text-amber-700 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2.5 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 transition">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Công thức & Dịch
+                    </button>
+                    <span class="text-slate-600 font-display font-extrabold">
+                        Câu <span id="qIndexDisplay" class="text-blue-600 text-base">1</span>/<span id="qTotalDisplay">50</span>
+                    </span>
+                </div>
+            </div>
+            <!-- 3D Progress Bar -->
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-slate-300 shadow-inner">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 2%"></div>
+            </div>
+        </div>
+
+        <!-- Quick Hint / Formula Collapsible Banner (Yellow Theme) -->
+        <div id="formulaDrawer" class="hidden mb-3 bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 shadow-sm text-xs sm:text-sm">
+            <div class="flex justify-between items-start gap-2">
+                <div class="space-y-1.5">
+                    <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open text-amber-600"></i>
+                        <span id="formulaTitle">Công thức chuyển đổi:</span>
+                    </div>
+                    <p id="formulaRule" class="font-mono bg-white/80 px-2.5 py-1.5 rounded-xl border border-amber-200 text-amber-950 font-semibold">
+                        V1 / Don't V1 + O, or + S + will/can + V0 ➔ If + S + don't/doesn't + V0, S + will/can + V0
+                    </p>
+                    <p class="text-slate-700"><span class="font-bold text-amber-800">Dịch câu gốc:</span> <span id="hintTranslation" class="italic">...</span></p>
+                </div>
+                <button onclick="toggleFormulaDrawer()" class="text-amber-700 hover:text-amber-900 p-1">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN QUESTION CARD -->
+        <div class="card-3d p-4 sm:p-6 mb-3">
+            <!-- Original Sentence Section -->
+            <div class="mb-4">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] uppercase tracking-wider font-extrabold text-slate-400">Câu gốc (Original Sentence)</span>
+                    <span id="statusPill" class="hidden text-xs font-extrabold px-2 py-0.5 rounded-md"></span>
+                </div>
+                <div class="bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-3.5 sm:p-4">
+                    <p id="originalSentence" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">
+                        Hurry up, or you will be late for school.
+                    </p>
+                    <div class="mt-2 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                        <span class="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">
+                            <i class="fa-solid fa-key mr-1"></i>Gợi ý: <span id="promptKeyword" class="font-extrabold">If you...</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE A: MULTIPLE CHOICE CONTAINER -->
+            <div id="mcqContainer" class="space-y-2.5">
+                <!-- 4 Options injected via JS -->
+            </div>
+
+            <!-- MODE B: WRITING / ESSAY CONTAINER -->
+            <div id="writeContainer" class="hidden space-y-3">
+                <div>
+                    <label for="writeInput" class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">
+                        Nhập câu viết lại của bạn:
+                    </label>
+                    <textarea id="writeInput" rows="2" placeholder="Gõ câu hoàn chỉnh vào đây..." 
+                        class="w-full rounded-2xl border-2 border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 p-3.5 text-base sm:text-lg font-semibold text-slate-800 placeholder-slate-400 transition resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <button id="btnRetryWrite" onclick="retryCurrentQuestion()" class="hidden btn-3d btn-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Làm lại câu này
+                    </button>
+                    <button id="btnShowSample" onclick="revealSampleAnswer()" class="btn-3d btn-amber px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold ml-auto">
+                        <i class="fa-solid fa-eye mr-1"></i>Xem đáp án mẫu
+                    </button>
+                </div>
+            </div>
+
+            <!-- FEEDBACK & EXPLANATION PANEL (Appears after answering/checking) -->
+            <div id="feedbackPanel" class="hidden mt-4 pt-4 border-t-2 border-dashed border-slate-200 animate-fadeIn">
+                <div id="feedbackBanner" class="rounded-2xl p-3.5 mb-3 border-2">
+                    <div class="flex items-center gap-2 font-display font-black text-base sm:text-lg mb-1">
+                        <i id="feedbackIcon" class="fa-solid fa-circle-check"></i>
+                        <span id="feedbackTitle">Chính xác!</span>
+                    </div>
+                    <p id="feedbackErrorDetail" class="text-xs sm:text-sm font-semibold mb-2 hidden"></p>
+                    
+                    <!-- Complete Correct Rewrite -->
+                    <div class="bg-white/90 rounded-xl p-2.5 border border-black/10 space-y-1 text-xs sm:text-sm">
+                        <div>
+                            <span class="font-extrabold text-slate-500 uppercase text-[11px]">Đáp án chuẩn:</span>
+                            <p id="correctFullAnswer" class="font-bold text-slate-900 text-sm sm:text-base"></p>
+                        </div>
+                        <div id="altAnswersBox" class="hidden pt-1 border-t border-slate-100">
+                            <span class="font-bold text-slate-400 text-[11px]">Cách viết tương đương:</span>
+                            <p id="altAnswersText" class="text-slate-700 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grammar & Translation Breakdown (Yellow Knowledge Box) -->
+                <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3 text-xs sm:text-sm space-y-1.5 text-slate-700">
+                    <div class="flex items-start gap-2">
+                        <span class="bg-amber-400 text-amber-950 font-extrabold px-1.5 py-0.5 rounded text-[11px] shrink-0 mt-0.5">CÔNG THỨC</span>
+                        <span id="fbFormula" class="font-mono font-semibold text-amber-950"></span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="bg-blue-100 text-blue-800 font-extrabold px-1.5 py-0.5 rounded text-[11px] shrink-0 mt-0.5">GIẢI THÍCH</span>
+                        <span id="fbExplanation"></span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="bg-emerald-100 text-emerald-800 font-extrabold px-1.5 py-0.5 rounded text-[11px] shrink-0 mt-0.5">DỊCH NGHĨA</span>
+                        <div>
+                            <p><strong class="text-slate-800">Gốc:</strong> <span id="fbTransOrig"></span></p>
+                            <p><strong class="text-slate-800">Viết lại:</strong> <span id="fbTransNew"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ACTION BAR (BACK, CHECK, NEXT) -->
+        <div class="grid grid-cols-12 gap-2 sm:gap-3 items-center">
+            <button id="btnBack" onclick="prevQuestion()" class="col-span-3 btn-3d btn-blue py-3 sm:py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> BACK
+            </button>
+
+            <button id="btnCheck" onclick="checkCurrentAnswer()" class="col-span-6 btn-3d btn-green py-3 sm:py-3.5 rounded-2xl font-display font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-double"></i> CHECK
+            </button>
+
+            <button id="btnNext" onclick="nextQuestion()" class="col-span-3 btn-3d btn-blue py-3 sm:py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-1">
+                NEXT <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Secondary Quick Utility Bar -->
+        <div class="mt-3 flex items-center justify-between px-1 text-xs font-bold text-slate-500">
+            <button onclick="openReviewIncorrect()" class="hover:text-rose-600 flex items-center gap-1 py-1">
+                <i class="fa-solid fa-filter text-rose-500"></i> Ôn câu sai / chưa làm (<span id="unmasteredCount">200</span>)
+            </button>
+            <button onclick="confirmRestart()" class="hover:text-blue-600 flex items-center gap-1 py-1">
+                <i class="fa-solid fa-arrows-rotate"></i> Làm lại từ đầu (RESTART)
+            </button>
+        </div>
+    </main>
+
+    <!-- STATS, REVIEW & JUMP MODAL -->
+    <div id="statsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-white w-full max-w-2xl rounded-3xl border-2 border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-blue-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-300 text-xl"></i>
+                    <h2 class="font-display font-black text-lg sm:text-xl">Thống Kê & Danh Sách Câu Hỏi</h2>
+                </div>
+                <button onclick="closeStatsModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
+                <!-- Overall KPI Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-blue-600 uppercase">Đã làm</div>
+                        <div id="statDone" class="font-display font-black text-2xl text-blue-900">0/200</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-emerald-600 uppercase">Câu đúng</div>
+                        <div id="statCorrect" class="font-display font-black text-2xl text-emerald-900">0</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-rose-600 uppercase">Câu sai</div>
+                        <div id="statWrong" class="font-display font-black text-2xl text-rose-900">0</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">Chính xác</div>
+                        <div id="statAccuracy" class="font-display font-black text-2xl text-amber-900">0%</div>
+                    </div>
+                </div>
+
+                <!-- Breakdown by 4 Types -->
+                <div>
+                    <h3 class="font-display font-extrabold text-sm text-slate-700 uppercase tracking-wider mb-2">Kết quả theo từng dạng bài</h3>
+                    <div id="typeBreakdownList" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Filter & Question Navigator Grid -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-display font-extrabold text-sm text-slate-700 uppercase tracking-wider">Bản đồ 200 câu hỏi (Chạm để chuyển)</h3>
+                        <div class="flex gap-1 text-xs font-bold">
+                            <button onclick="renderQuestionGrid('ALL')" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800">Tất cả</button>
+                            <button onclick="renderQuestionGrid('WRONG')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800">Câu sai</button>
+                            <button onclick="renderQuestionGrid('TODO')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800">Chưa làm</button>
+                        </div>
+                    </div>
+                    <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-h-48 overflow-y-auto p-2 bg-slate-50 rounded-2xl border border-slate-200">
+                        <!-- 200 pills injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                <button onclick="confirmRestart()" class="btn-3d btn-coral px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                    <i class="fa-solid fa-trash-can mr-1"></i>Xóa tiến độ & Làm lại
+                </button>
+                <button onclick="closeStatsModal()" class="btn-3d btn-blue px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION / TOAST MODAL (No native alert/confirm) -->
+    <div id="customDialog" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-sm w-full rounded-3xl border-2 border-slate-200 p-5 shadow-2xl text-center space-y-4">
+            <div id="dialogIcon" class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="dialogTitle" class="font-display font-black text-lg text-slate-900">Xác nhận</h3>
+            <p id="dialogMessage" class="text-sm text-slate-600 font-medium"></p>
+            <div id="dialogButtons" class="flex gap-2 justify-center pt-1">
+                <!-- Buttons injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 200-QUESTION BANK: ENGLISH 8 SENTENCE TRANSFORMATION
+         * Structure:
+         * - Type 1 (1..50): OR -> IF
+         * - Type 2 (51..100): OR -> UNLESS
+         * - Type 3 (101..150): IF -> UNLESS
+         * - Type 4 (151..200): UNLESS -> IF
+         * ============================================================================
+         */
+        const RAW_ITEMS = [
+            // ================= DẠNG 1: OR -> IF (50 CÂU: 1 - 50) =================
+            { id: 1, type: 1, orig: "Hurry up, or you will be late for school.", prompt: "If you...", ans: "If you don't hurry up, you will be late for school.", alts: ["If you do not hurry up, you will be late for school."], viOrig: "Nhanh lên, nếu không bạn sẽ bị trễ học.", viAns: "Nếu bạn không nhanh lên, bạn sẽ bị trễ học.", exp: "Mệnh lệnh khẳng định + OR ➔ Chuyển thành If + S + don't + V0 (phủ định ở mệnh đề If)." },
+            { id: 2, type: 1, orig: "Study hard, or you won't pass the exam.", prompt: "If you...", ans: "If you don't study hard, you won't pass the exam.", alts: ["If you do not study hard, you will not pass the exam.", "If you don't study hard, you will not pass the exam."], viOrig: "Học hành chăm chỉ đi, nếu không bạn sẽ không đậu kỳ thi.", viAns: "Nếu bạn không học chăm chỉ, bạn sẽ không đậu kỳ thi.", exp: "Mệnh đề 'Study hard' đổi thành phủ định 'If you don't study hard', vế sau giữ nguyên." },
+            { id: 3, type: 1, orig: "Wear warm clothes, or you will catch a cold.", prompt: "If you...", ans: "If you don't wear warm clothes, you will catch a cold.", alts: ["If you do not wear warm clothes, you will catch a cold."], viOrig: "Mặc quần áo ấm vào, nếu không bạn sẽ bị cảm lạnh.", viAns: "Nếu bạn không mặc quần áo ấm, bạn sẽ bị cảm lạnh.", exp: "Mệnh lệnh 'Wear...' + OR ➔ 'If you don't wear...', giữ nguyên vế kết quả 'you will catch a cold'." },
+            { id: 4, type: 1, orig: "Water the flowers regularly, or they will die.", prompt: "If you...", ans: "If you don't water the flowers regularly, they will die.", alts: ["If you do not water the flowers regularly, they will die."], viOrig: "Tưới hoa thường xuyên đi, nếu không chúng sẽ chết.", viAns: "Nếu bạn không tưới hoa thường xuyên, chúng sẽ chết.", exp: "Chủ ngữ ngầm của câu mệnh lệnh là 'you' ➔ 'If you don't water...'." },
+            { id: 5, type: 1, orig: "Be careful, or you will break the vase.", prompt: "If you...", ans: "If you aren't careful, you will break the vase.", alts: ["If you are not careful, you will break the vase."], viOrig: "Cẩn thận đấy, nếu không bạn sẽ làm vỡ chiếc bình.", viAns: "Nếu bạn không cẩn thận, bạn sẽ làm vỡ chiếc bình.", exp: "Động từ to be 'Be careful' phủ định với chủ ngữ 'you' là 'aren't careful'." },
+            { id: 6, type: 1, orig: "Leave now, or you will miss the last bus.", prompt: "If you...", ans: "If you don't leave now, you will miss the last bus.", alts: ["If you do not leave now, you will miss the last bus."], viOrig: "Rời đi ngay bây giờ, nếu không bạn sẽ lỡ chuyến xe buýt cuối.", viAns: "Nếu bạn không rời đi ngay bây giờ, bạn sẽ lỡ chuyến xe buýt cuối.", exp: "Động từ thường 'Leave' ➔ mượn trợ động từ 'don't leave' trong mệnh đề If." },
+            { id: 7, type: 1, orig: "Stop talking, or the teacher will punish you.", prompt: "If you...", ans: "If you don't stop talking, the teacher will punish you.", alts: ["If you do not stop talking, the teacher will punish you."], viOrig: "Ngừng nói chuyện đi, nếu không giáo viên sẽ phạt bạn.", viAns: "Nếu bạn không ngừng nói chuyện, giáo viên sẽ phạt bạn.", exp: "Phủ định hóa mệnh lệnh 'Stop talking' thành 'If you don't stop talking'." },
+            { id: 8, type: 1, orig: "Eat more vegetables, or you won't be healthy.", prompt: "If you...", ans: "If you don't eat more vegetables, you won't be healthy.", alts: ["If you do not eat more vegetables, you will not be healthy."], viOrig: "Ăn nhiều rau hơn đi, nếu không bạn sẽ không khỏe mạnh.", viAns: "Nếu bạn không ăn nhiều rau hơn, bạn sẽ không khỏe mạnh.", exp: "Mệnh đề If dùng hiện tại đơn phủ định 'don't eat', vế chính giữ nguyên 'won't be'." },
+            { id: 9, type: 1, orig: "Save money, or you won't have enough to buy a bike.", prompt: "If you...", ans: "If you don't save money, you won't have enough to buy a bike.", alts: ["If you do not save money, you will not have enough to buy a bike."], viOrig: "Tiết kiệm tiền đi, nếu không bạn sẽ không có đủ tiền mua xe đạp.", viAns: "Nếu bạn không tiết kiệm tiền, bạn sẽ không có đủ tiền mua xe đạp.", exp: "Đổi 'Save money, or...' thành 'If you don't save money,...'." },
+            { id: 10, type: 1, orig: "Turn off the lights when going out, or we will waste electricity.", prompt: "If we...", ans: "If we don't turn off the lights when going out, we will waste electricity.", alts: ["If we do not turn off the lights when going out, we will waste electricity."], viOrig: "Tắt đèn khi ra ngoài, nếu không chúng ta sẽ lãng phí điện.", viAns: "Nếu chúng ta không tắt đèn khi ra ngoài, chúng ta sẽ lãng phí điện.", exp: "Chủ ngữ vế sau là 'we' nên mệnh đề If dùng 'If we don't turn off...'." },
+            { id: 11, type: 1, orig: "Do your homework, or the teacher will be angry.", prompt: "If you...", ans: "If you don't do your homework, the teacher will be angry.", alts: ["If you do not do your homework, the teacher will be angry."], viOrig: "Làm bài tập về nhà đi, nếu không giáo viên sẽ giận.", viAns: "Nếu bạn không làm bài tập về nhà, giáo viên sẽ giận.", exp: "Động từ 'do' cần trợ động từ 'don't' ➔ 'If you don't do your homework'." },
+            { id: 12, type: 1, orig: "Brush your teeth twice a day, or you will have a toothache.", prompt: "If you...", ans: "If you don't brush your teeth twice a day, you will have a toothache.", alts: ["If you do not brush your teeth twice a day, you will have a toothache."], viOrig: "Đánh răng hai lần một ngày, nếu không bạn sẽ bị đau răng.", viAns: "Nếu bạn không đánh răng hai lần một ngày, bạn sẽ bị đau răng.", exp: "Mệnh lệnh khẳng định + OR ➔ If + S + don't + V0." },
+            { id: 13, type: 1, orig: "Listen carefully, or you won't understand the lesson.", prompt: "If you...", ans: "If you don't listen carefully, you won't understand the lesson.", alts: ["If you do not listen carefully, you will not understand the lesson."], viOrig: "Lắng nghe cẩn thận, nếu không bạn sẽ không hiểu bài.", viAns: "Nếu bạn không lắng nghe cẩn thận, bạn sẽ không hiểu bài.", exp: "Đổi 'Listen carefully, or' thành 'If you don't listen carefully,'." },
+            { id: 14, type: 1, orig: "Go to bed early, or you will feel tired tomorrow.", prompt: "If you...", ans: "If you don't go to bed early, you will feel tired tomorrow.", alts: ["If you do not go to bed early, you will feel tired tomorrow."], viOrig: "Đi ngủ sớm đi, nếu không ngày mai bạn sẽ cảm thấy mệt.", viAns: "Nếu bạn không đi ngủ sớm, ngày mai bạn sẽ cảm thấy mệt.", exp: "Mệnh đề điều kiện dùng 'If you don't go to bed early'." },
+            { id: 15, type: 1, orig: "Take an umbrella, or you will get wet.", prompt: "If you...", ans: "If you don't take an umbrella, you will get wet.", alts: ["If you do not take an umbrella, you will get wet."], viOrig: "Mang theo ô đi, nếu không bạn sẽ bị ướt.", viAns: "Nếu bạn không mang theo ô, bạn sẽ bị ướt.", exp: "Đổi 'Take an umbrella, or' ➔ 'If you don't take an umbrella,'." },
+            { id: 16, type: 1, orig: "Keep silent, or you will wake the baby up.", prompt: "If you...", ans: "If you don't keep silent, you will wake the baby up.", alts: ["If you do not keep silent, you will wake the baby up."], viOrig: "Giữ im lặng đi, nếu không bạn sẽ đánh thức em bé dậy.", viAns: "Nếu bạn không giữ im lặng, bạn sẽ đánh thức em bé dậy.", exp: "'Keep' là động từ thường nên phủ định là 'don't keep'." },
+            { id: 17, type: 1, orig: "Tell me the truth, or I will never trust you again.", prompt: "If you...", ans: "If you don't tell me the truth, I will never trust you again.", alts: ["If you do not tell me the truth, I will never trust you again."], viOrig: "Nói cho tôi sự thật đi, nếu không tôi sẽ không bao giờ tin bạn nữa.", viAns: "Nếu bạn không nói cho tôi sự thật, tôi sẽ không bao giờ tin bạn nữa.", exp: "Mệnh đề If: 'If you don't tell me the truth', giữ nguyên vế sau." },
+            { id: 18, type: 1, orig: "Practice speaking English every day, or you won't improve.", prompt: "If you...", ans: "If you don't practice speaking English every day, you won't improve.", alts: ["If you do not practice speaking English every day, you will not improve."], viOrig: "Luyện nói tiếng Anh mỗi ngày, nếu không bạn sẽ không tiến bộ.", viAns: "Nếu bạn không luyện nói tiếng Anh mỗi ngày, bạn sẽ không tiến bộ.", exp: "Đổi 'Practice..., or' thành 'If you don't practice...,'." },
+            { id: 19, type: 1, orig: "Drive carefully, or you may have an accident.", prompt: "If you...", ans: "If you don't drive carefully, you may have an accident.", alts: ["If you do not drive carefully, you may have an accident."], viOrig: "Lái xe cẩn thận, nếu không bạn có thể gặp tai nạn.", viAns: "Nếu bạn không lái xe cẩn thận, bạn có thể gặp tai nạn.", exp: "Giữ nguyên động từ khuyết thiếu 'may' ở mệnh đề chính." },
+            { id: 20, type: 1, orig: "Follow the rules, or you will be fined.", prompt: "If you...", ans: "If you don't follow the rules, you will be fined.", alts: ["If you do not follow the rules, you will be fined."], viOrig: "Tuân thủ luật lệ, nếu không bạn sẽ bị phạt tiền.", viAns: "Nếu bạn không tuân thủ luật lệ, bạn sẽ bị phạt tiền.", exp: "Phủ định mệnh lệnh 'Follow' thành 'If you don't follow'." },
+            { id: 21, type: 1, orig: "Clean your room, or your mother will be upset.", prompt: "If you...", ans: "If you don't clean your room, your mother will be upset.", alts: ["If you do not clean your room, your mother will be upset."], viOrig: "Dọn phòng của bạn đi, nếu không mẹ bạn sẽ buồn.", viAns: "Nếu bạn không dọn phòng của bạn, mẹ bạn sẽ buồn.", exp: "Mệnh đề If dùng 'If you don't clean your room'." },
+            { id: 22, type: 1, orig: "Write down the address, or you will forget it.", prompt: "If you...", ans: "If you don't write down the address, you will forget it.", alts: ["If you do not write down the address, you will forget it."], viOrig: "Ghi lại địa chỉ đi, nếu không bạn sẽ quên nó.", viAns: "Nếu bạn không ghi lại địa chỉ, bạn sẽ quên nó.", exp: "Đổi 'Write down..., or' thành 'If you don't write down...,'." },
+            { id: 23, type: 1, orig: "Check your work carefully, or you will make mistakes.", prompt: "If you...", ans: "If you don't check your work carefully, you will make mistakes.", alts: ["If you do not check your work carefully, you will make mistakes."], viOrig: "Kiểm tra bài cẩn thận, nếu không bạn sẽ mắc lỗi.", viAns: "Nếu bạn không kiểm tra bài cẩn thận, bạn sẽ mắc lỗi.", exp: "Phủ định ở hiện tại đơn: 'don't check'." },
+            { id: 24, type: 1, orig: "Eat breakfast, or you will be hungry at noon.", prompt: "If you...", ans: "If you don't eat breakfast, you will be hungry at noon.", alts: ["If you do not eat breakfast, you will be hungry at noon."], viOrig: "Ăn sáng đi, nếu không bạn sẽ đói vào buổi trưa.", viAns: "Nếu bạn không ăn sáng, bạn sẽ đói vào buổi trưa.", exp: "Đổi 'Eat breakfast, or' thành 'If you don't eat breakfast,'." },
+            { id: 25, type: 1, orig: "Lock the door, or a thief may get in.", prompt: "If you...", ans: "If you don't lock the door, a thief may get in.", alts: ["If you do not lock the door, a thief may get in."], viOrig: "Khóa cửa lại đi, nếu không trộm có thể lẻn vào.", viAns: "Nếu bạn không khóa cửa, trộm có thể lẻn vào.", exp: "Mệnh đề If: 'If you don't lock the door', vế sau giữ nguyên." },
+            { id: 26, type: 1, orig: "Don't stay up late, or you will be sleepy in class.", prompt: "If you...", ans: "If you stay up late, you will be sleepy in class.", alts: [], viOrig: "Đừng thức khuya, nếu không bạn sẽ buồn ngủ trong lớp.", viAns: "Nếu bạn thức khuya, bạn sẽ buồn ngủ trong lớp.", exp: "Mệnh lệnh phủ định 'Don't V0 + OR' ➔ Bỏ 'Don't', chuyển thành khẳng định 'If you V0'." },
+            { id: 27, type: 1, orig: "Don't eat too much fast food, or you will become overweight.", prompt: "If you...", ans: "If you eat too much fast food, you will become overweight.", alts: [], viOrig: "Đừng ăn quá nhiều thức ăn nhanh, nếu không bạn sẽ bị thừa cân.", viAns: "Nếu bạn ăn quá nhiều thức ăn nhanh, bạn sẽ bị thừa cân.", exp: "Bỏ 'Don't' và 'or', giữ động từ nguyên mẫu 'eat' với chủ ngữ 'you'." },
+            { id: 28, type: 1, orig: "Don't play video games all day, or your eyes will get tired.", prompt: "If you...", ans: "If you play video games all day, your eyes will get tired.", alts: [], viOrig: "Đừng chơi điện tử cả ngày, nếu không mắt bạn sẽ bị mỏi.", viAns: "Nếu bạn chơi điện tử cả ngày, mắt bạn sẽ bị mỏi.", exp: "Mệnh lệnh phủ định 'Don't play' ➔ 'If you play' (khẳng định)." },
+            { id: 29, type: 1, orig: "Don't touch that wire, or you will get an electric shock.", prompt: "If you...", ans: "If you touch that wire, you will get an electric shock.", alts: [], viOrig: "Đừng chạm vào sợi dây đó, nếu không bạn sẽ bị điện giật.", viAns: "Nếu bạn chạm vào sợi dây đó, bạn sẽ bị điện giật.", exp: "Bỏ 'Don't' để tạo thành điều kiện khẳng định 'If you touch that wire'." },
+            { id: 30, type: 1, orig: "Don't spend too much time on social media, or you will neglect your study.", prompt: "If you...", ans: "If you spend too much time on social media, you will neglect your study.", alts: [], viOrig: "Đừng dành quá nhiều thời gian cho mạng xã hội, nếu không bạn sẽ sao nhãng việc học.", viAns: "Nếu bạn dành quá nhiều thời gian cho mạng xã hội, bạn sẽ sao nhãng việc học.", exp: "Đổi 'Don't spend..., or' thành 'If you spend...,'." },
+            { id: 31, type: 1, orig: "Don't be lazy, or you won't achieve your goals.", prompt: "If you...", ans: "If you are lazy, you won't achieve your goals.", alts: ["If you are lazy, you will not achieve your goals."], viOrig: "Đừng lười biếng, nếu không bạn sẽ không đạt được mục tiêu.", viAns: "Nếu bạn lười biếng, bạn sẽ không đạt được mục tiêu.", exp: "'Don't be lazy' đổi sang khẳng định với chủ ngữ 'you' là 'If you are lazy'." },
+            { id: 32, type: 1, orig: "Don't litter in the park, or you will pollute the environment.", prompt: "If you...", ans: "If you litter in the park, you will pollute the environment.", alts: [], viOrig: "Đừng xả rác trong công viên, nếu không bạn sẽ làm ô nhiễm môi trường.", viAns: "Nếu bạn xả rác trong công viên, bạn sẽ làm ô nhiễm môi trường.", exp: "Bỏ 'Don't' và 'or' ➔ 'If you litter in the park,'." },
+            { id: 33, type: 1, orig: "Don't forget your passport, or you won't be able to board the plane.", prompt: "If you...", ans: "If you forget your passport, you won't be able to board the plane.", alts: ["If you forget your passport, you will not be able to board the plane."], viOrig: "Đừng quên hộ chiếu, nếu không bạn sẽ không thể lên máy bay.", viAns: "Nếu bạn quên hộ chiếu, bạn sẽ không thể lên máy bay.", exp: "Mệnh lệnh phủ định 'Don't forget' ➔ 'If you forget'." },
+            { id: 34, type: 1, orig: "Don't make noise in the library, or the librarian will ask you to leave.", prompt: "If you...", ans: "If you make noise in the library, the librarian will ask you to leave.", alts: [], viOrig: "Đừng làm ồn trong thư viện, nếu không thủ thư sẽ yêu cầu bạn rời đi.", viAns: "Nếu bạn làm ồn trong thư viện, thủ thư sẽ yêu cầu bạn rời đi.", exp: "Bỏ 'Don't' ➔ 'If you make noise in the library'." },
+            { id: 35, type: 1, orig: "Don't drink cold water, or you will have a sore throat.", prompt: "If you...", ans: "If you drink cold water, you will have a sore throat.", alts: [], viOrig: "Đừng uống nước lạnh, nếu không bạn sẽ bị đau họng.", viAns: "Nếu bạn uống nước lạnh, bạn sẽ bị đau họng.", exp: "Bỏ 'Don't' và 'or' ➔ 'If you drink cold water,'." },
+            { id: 36, type: 1, orig: "Pay attention to the teacher, or you won't know how to do the exercise.", prompt: "If you...", ans: "If you don't pay attention to the teacher, you won't know how to do the exercise.", alts: ["If you do not pay attention to the teacher, you will not know how to do the exercise."], viOrig: "Chú ý nghe thầy cô giảng, nếu không bạn sẽ không biết cách làm bài tập.", viAns: "Nếu bạn không chú ý nghe thầy cô giảng, bạn sẽ không biết cách làm bài tập.", exp: "Mệnh lệnh khẳng định 'Pay attention' ➔ phủ định 'If you don't pay attention'." },
+            { id: 37, type: 1, orig: "Run fast, or you won't catch the train.", prompt: "If you...", ans: "If you don't run fast, you won't catch the train.", alts: ["If you do not run fast, you will not catch the train."], viOrig: "Chạy nhanh lên, nếu không bạn sẽ không bắt kịp tàu.", viAns: "Nếu bạn không chạy nhanh, bạn sẽ không bắt kịp tàu.", exp: "Đổi 'Run fast, or' thành 'If you don't run fast,'." },
+            { id: 38, type: 1, orig: "Wear a helmet when riding a motorbike, or you will be fined by the police.", prompt: "If you...", ans: "If you don't wear a helmet when riding a motorbike, you will be fined by the police.", alts: ["If you do not wear a helmet when riding a motorbike, you will be fined by the police."], viOrig: "Đội mũ bảo hiểm khi đi xe máy, nếu không bạn sẽ bị cảnh sát phạt.", viAns: "Nếu bạn không đội mũ bảo hiểm khi đi xe máy, bạn sẽ bị cảnh sát phạt.", exp: "Mệnh đề If phủ định: 'If you don't wear a helmet...'." },
+            { id: 39, type: 1, orig: "Take medicine on time, or you won't recover quickly.", prompt: "If you...", ans: "If you don't take medicine on time, you won't recover quickly.", alts: ["If you do not take medicine on time, you will not recover quickly."], viOrig: "Uống thuốc đúng giờ, nếu không bạn sẽ không bình phục nhanh.", viAns: "Nếu bạn không uống thuốc đúng giờ, bạn sẽ không bình phục nhanh.", exp: "Đổi 'Take medicine..., or' thành 'If you don't take medicine...,'." },
+            { id: 40, type: 1, orig: "Protect the forests, or many wild animals will lose their homes.", prompt: "If we...", ans: "If we don't protect the forests, many wild animals will lose their homes.", alts: ["If we do not protect the forests, many wild animals will lose their homes."], viOrig: "Bảo vệ rừng, nếu không nhiều loài động vật hoang dã sẽ mất nhà.", viAns: "Nếu chúng ta không bảo vệ rừng, nhiều loài động vật hoang dã sẽ mất nhà.", exp: "Chủ ngữ gợi ý là 'we' ➔ 'If we don't protect the forests'." },
+            { id: 41, type: 1, orig: "Recycle plastic bottles, or there will be more rubbish.", prompt: "If we...", ans: "If we don't recycle plastic bottles, there will be more rubbish.", alts: ["If we do not recycle plastic bottles, there will be more rubbish."], viOrig: "Tái chế chai nhựa, nếu không sẽ có nhiều rác thải hơn.", viAns: "Nếu chúng ta không tái chế chai nhựa, sẽ có nhiều rác thải hơn.", exp: "Dùng chủ ngữ 'we' ➔ 'If we don't recycle plastic bottles'." },
+            { id: 42, type: 1, orig: "Be polite to older people, or they will think you are rude.", prompt: "If you...", ans: "If you aren't polite to older people, they will think you are rude.", alts: ["If you are not polite to older people, they will think you are rude."], viOrig: "Lễ phép với người lớn tuổi, nếu không họ sẽ nghĩ bạn thô lỗ.", viAns: "Nếu bạn không lễ phép với người lớn tuổi, họ sẽ nghĩ bạn thô lỗ.", exp: "Động từ to be 'Be' chia phủ định với 'you' thành 'aren't'." },
+            { id: 43, type: 1, orig: "Bring a map, or we will get lost in the forest.", prompt: "If we...", ans: "If we don't bring a map, we will get lost in the forest.", alts: ["If we do not bring a map, we will get lost in the forest."], viOrig: "Mang theo bản đồ đi, nếu không chúng ta sẽ bị lạc trong rừng.", viAns: "Nếu chúng ta không mang theo bản đồ, chúng ta sẽ bị lạc trong rừng.", exp: "Chủ ngữ vế sau là 'we' ➔ 'If we don't bring a map'." },
+            { id: 44, type: 1, orig: "Book the tickets in advance, or there won't be any seats left.", prompt: "If you...", ans: "If you don't book the tickets in advance, there won't be any seats left.", alts: ["If you do not book the tickets in advance, there will not be any seats left."], viOrig: "Đặt vé trước đi, nếu không sẽ không còn chỗ ngồi nào.", viAns: "Nếu bạn không đặt vé trước, sẽ không còn chỗ ngồi nào.", exp: "Mệnh đề If: 'If you don't book the tickets in advance'." },
+            { id: 45, type: 1, orig: "Speak louder, or nobody will hear you.", prompt: "If you...", ans: "If you don't speak louder, nobody will hear you.", alts: ["If you do not speak louder, nobody will hear you."], viOrig: "Nói to hơn đi, nếu không sẽ không ai nghe thấy bạn.", viAns: "Nếu bạn không nói to hơn, sẽ không ai nghe thấy bạn.", exp: "Đổi 'Speak louder, or' thành 'If you don't speak louder,'." },
+            { id: 46, type: 1, orig: "Don't cross the street when the light is red, or you will be in danger.", prompt: "If you...", ans: "If you cross the street when the light is red, you will be in danger.", alts: [], viOrig: "Đừng băng qua đường khi đèn đỏ, nếu không bạn sẽ gặp nguy hiểm.", viAns: "Nếu bạn băng qua đường khi đèn đỏ, bạn sẽ gặp nguy hiểm.", exp: "Bỏ 'Don't' để chuyển thành câu điều kiện khẳng định 'If you cross...'." },
+            { id: 47, type: 1, orig: "Don't leave your bike unlocked, or someone will steal it.", prompt: "If you...", ans: "If you leave your bike unlocked, someone will steal it.", alts: [], viOrig: "Đừng để xe đạp không khóa, nếu không ai đó sẽ lấy trộm nó.", viAns: "Nếu bạn để xe đạp không khóa, ai đó sẽ lấy trộm nó.", exp: "Mệnh lệnh phủ định 'Don't leave' ➔ khẳng định 'If you leave'." },
+            { id: 48, type: 1, orig: "Charge your phone now, or its battery will run out soon.", prompt: "If you...", ans: "If you don't charge your phone now, its battery will run out soon.", alts: ["If you do not charge your phone now, its battery will run out soon."], viOrig: "Sạc điện thoại ngay đi, nếu không pin của nó sẽ sớm cạn.", viAns: "Nếu bạn không sạc điện thoại ngay bây giờ, pin của nó sẽ sớm cạn.", exp: "Mệnh đề If phủ định: 'If you don't charge your phone now'." },
+            { id: 49, type: 1, orig: "Apologize to her, or she won't talk to you anymore.", prompt: "If you...", ans: "If you don't apologize to her, she won't talk to you anymore.", alts: ["If you do not apologize to her, she will not talk to you anymore."], viOrig: "Xin lỗi cô ấy đi, nếu không cô ấy sẽ không nói chuyện với bạn nữa.", viAns: "Nếu bạn không xin lỗi cô ấy, cô ấy sẽ không nói chuyện với bạn nữa.", exp: "Đổi 'Apologize to her, or' thành 'If you don't apologize to her,'." },
+            { id: 50, type: 1, orig: "Prepare carefully for the presentation, or you will feel nervous.", prompt: "If you...", ans: "If you don't prepare carefully for the presentation, you will feel nervous.", alts: ["If you do not prepare carefully for the presentation, you will feel nervous."], viOrig: "Chuẩn bị kỹ cho bài thuyết trình đi, nếu không bạn sẽ cảm thấy lo lắng.", viAns: "Nếu bạn không chuẩn bị kỹ cho bài thuyết trình, bạn sẽ cảm thấy lo lắng.", exp: "Mệnh đề If phủ định: 'If you don't prepare carefully...'." },
+
+            // ================= DẠNG 2: OR -> UNLESS (50 CÂU: 51 - 100) =================
+            { id: 51, type: 2, orig: "Hurry up, or you will miss the train.", prompt: "Unless you...", ans: "Unless you hurry up, you will miss the train.", alts: [], viOrig: "Nhanh lên, nếu không bạn sẽ lỡ chuyến tàu.", viAns: "Trừ khi bạn nhanh lên (Nếu bạn không nhanh lên), bạn sẽ lỡ chuyến tàu.", exp: "V0 + O, or + S + will... ➔ Unless + S + V0 (khẳng định), S + will... Vì Unless đã mang nghĩa phủ định (If... not)." },
+            { id: 52, type: 2, orig: "Study harder, or you will fail the final exam.", prompt: "Unless you...", ans: "Unless you study harder, you will fail the final exam.", alts: [], viOrig: "Học chăm chỉ hơn đi, nếu không bạn sẽ trượt kỳ thi cuối kỳ.", viAns: "Nếu bạn không học chăm chỉ hơn, bạn sẽ trượt kỳ thi cuối kỳ.", exp: "Sau Unless dùng động từ chia ở thể khẳng định 'study harder', bỏ 'or'." },
+            { id: 53, type: 2, orig: "Water these plants, or they will wither.", prompt: "Unless you...", ans: "Unless you water these plants, they will wither.", alts: [], viOrig: "Tưới nước cho những cái cây này đi, nếu không chúng sẽ héo.", viAns: "Nếu bạn không tưới nước cho những cái cây này, chúng sẽ héo.", exp: "Unless + S + V(hiện tại đơn khẳng định): 'Unless you water these plants'." },
+            { id: 54, type: 2, orig: "Wear a coat, or you will freeze outside.", prompt: "Unless you...", ans: "Unless you wear a coat, you will freeze outside.", alts: [], viOrig: "Mặc áo khoác vào, nếu không bạn sẽ chết cóng ở ngoài trời.", viAns: "Nếu bạn không mặc áo khoác, bạn sẽ chết cóng ở ngoài trời.", exp: "Không dùng 'don't' sau Unless. Dùng 'Unless you wear a coat'." },
+            { id: 55, type: 2, orig: "Be quiet, or the teacher will send you out.", prompt: "Unless you...", ans: "Unless you are quiet, the teacher will send you out.", alts: [], viOrig: "Giữ trật tự đi, nếu không giáo viên sẽ đuổi bạn ra ngoài.", viAns: "Nếu bạn không giữ trật tự, giáo viên sẽ đuổi bạn ra ngoài.", exp: "Động từ to be 'Be' chia theo chủ ngữ 'you' ở hiện tại đơn là 'are': 'Unless you are quiet'." },
+            { id: 56, type: 2, orig: "Work hard, or you won't succeed.", prompt: "Unless you...", ans: "Unless you work hard, you won't succeed.", alts: ["Unless you work hard, you will not succeed."], viOrig: "Làm việc chăm chỉ đi, nếu không bạn sẽ không thành công.", viAns: "Nếu bạn không làm việc chăm chỉ, bạn sẽ không thành công.", exp: "Mệnh đề Unless ở thể khẳng định 'Unless you work hard', vế chính giữ nguyên." },
+            { id: 57, type: 2, orig: "Save enough money, or you can't buy that laptop.", prompt: "Unless you...", ans: "Unless you save enough money, you can't buy that laptop.", alts: ["Unless you save enough money, you cannot buy that laptop."], viOrig: "Tiết kiệm đủ tiền đi, nếu không bạn không thể mua chiếc laptop đó.", viAns: "Nếu bạn không tiết kiệm đủ tiền, bạn không thể mua chiếc laptop đó.", exp: "Bỏ 'or', thêm 'Unless you' vào trước động từ nguyên mẫu 'save'." },
+            { id: 58, type: 2, orig: "Leave early, or you will get stuck in traffic.", prompt: "Unless you...", ans: "Unless you leave early, you will get stuck in traffic.", alts: [], viOrig: "Rời đi sớm đi, nếu không bạn sẽ bị kẹt xe.", viAns: "Nếu bạn không rời đi sớm, bạn sẽ bị kẹt xe.", exp: "Unless = If... not ➔ 'Unless you leave early, you will get stuck in traffic.'" },
+            { id: 59, type: 2, orig: "Eat healthy food, or you will get sick easily.", prompt: "Unless you...", ans: "Unless you eat healthy food, you will get sick easily.", alts: [], viOrig: "Ăn thực phẩm lành mạnh đi, nếu không bạn sẽ dễ bị ốm.", viAns: "Nếu bạn không ăn thực phẩm lành mạnh, bạn sẽ dễ bị ốm.", exp: "Đổi 'Eat..., or' thành 'Unless you eat...,'." },
+            { id: 60, type: 2, orig: "Listen to the instructions, or you will make errors.", prompt: "Unless you...", ans: "Unless you listen to the instructions, you will make errors.", alts: [], viOrig: "Lắng nghe hướng dẫn đi, nếu không bạn sẽ mắc sai lầm.", viAns: "Nếu bạn không lắng nghe hướng dẫn, bạn sẽ mắc sai lầm.", exp: "Sau Unless dùng động từ khẳng định 'listen'." },
+            { id: 61, type: 2, orig: "Tell him the truth, or he will find out himself.", prompt: "Unless you...", ans: "Unless you tell him the truth, he will find out himself.", alts: [], viOrig: "Nói cho anh ấy sự thật đi, nếu không anh ấy sẽ tự tìm ra.", viAns: "Nếu bạn không nói cho anh ấy sự thật, anh ấy sẽ tự tìm ra.", exp: "Bỏ 'or', dùng 'Unless you tell him the truth'." },
+            { id: 62, type: 2, orig: "Start now, or we won't finish the project on time.", prompt: "Unless we...", ans: "Unless we start now, we won't finish the project on time.", alts: ["Unless we start now, we will not finish the project on time."], viOrig: "Bắt đầu ngay bây giờ đi, nếu không chúng ta sẽ không hoàn thành dự án đúng hạn.", viAns: "Nếu chúng ta không bắt đầu ngay bây giờ, chúng ta sẽ không hoàn thành dự án đúng hạn.", exp: "Chủ ngữ vế sau là 'we' ➔ 'Unless we start now'." },
+            { id: 63, type: 2, orig: "Follow the map, or you will lose your way.", prompt: "Unless you...", ans: "Unless you follow the map, you will lose your way.", alts: [], viOrig: "Đi theo bản đồ đi, nếu không bạn sẽ bị lạc đường.", viAns: "Nếu bạn không đi theo bản đồ, bạn sẽ bị lạc đường.", exp: "Đổi 'Follow the map, or' thành 'Unless you follow the map,'." },
+            { id: 64, type: 2, orig: "Obey the traffic laws, or you will have an accident.", prompt: "Unless you...", ans: "Unless you obey the traffic laws, you will have an accident.", alts: [], viOrig: "Tuân thủ luật giao thông, nếu không bạn sẽ gặp tai nạn.", viAns: "Nếu bạn không tuân thủ luật giao thông, bạn sẽ gặp tai nạn.", exp: "Sau Unless dùng khẳng định 'obey'." },
+            { id: 65, type: 2, orig: "Do regular exercise, or you won't stay fit.", prompt: "Unless you...", ans: "Unless you do regular exercise, you won't stay fit.", alts: ["Unless you do regular exercise, you will not stay fit."], viOrig: "Tập thể dục thường xuyên đi, nếu không bạn sẽ không giữ được vóc dáng cân đối.", viAns: "Nếu bạn không tập thể dục thường xuyên, bạn sẽ không giữ được vóc dáng cân đối.", exp: "Không dùng 'don't do' sau Unless. Viết là 'Unless you do regular exercise'." },
+            { id: 66, type: 2, orig: "Take a taxi, or you will be late for the meeting.", prompt: "Unless you...", ans: "Unless you take a taxi, you will be late for the meeting.", alts: [], viOrig: "Bắt taxi đi, nếu không bạn sẽ bị trễ cuộc họp.", viAns: "Nếu bạn không bắt taxi, bạn sẽ bị trễ cuộc họp.", exp: "Đổi 'Take a taxi, or' thành 'Unless you take a taxi,'." },
+            { id: 67, type: 2, orig: "Keep the food in the fridge, or it will go bad.", prompt: "Unless you...", ans: "Unless you keep the food in the fridge, it will go bad.", alts: [], viOrig: "Giữ thức ăn trong tủ lạnh đi, nếu không nó sẽ bị hỏng.", viAns: "Nếu bạn không giữ thức ăn trong tủ lạnh, nó sẽ bị hỏng.", exp: "Mệnh đề Unless: 'Unless you keep the food in the fridge'." },
+            { id: 68, type: 2, orig: "Practice more often, or you won't win the match.", prompt: "Unless you...", ans: "Unless you practice more often, you won't win the match.", alts: ["Unless you practice more often, you will not win the match."], viOrig: "Luyện tập thường xuyên hơn đi, nếu không bạn sẽ không thắng trận đấu.", viAns: "Nếu bạn không luyện tập thường xuyên hơn, bạn sẽ không thắng trận đấu.", exp: "Sau Unless chia khẳng định 'practice'." },
+            { id: 69, type: 2, orig: "Bring your ID card, or they won't let you in.", prompt: "Unless you...", ans: "Unless you bring your ID card, they won't let you in.", alts: ["Unless you bring your ID card, they will not let you in."], viOrig: "Mang theo thẻ căn cước, nếu không họ sẽ không cho bạn vào.", viAns: "Nếu bạn không mang theo thẻ căn cước, họ sẽ không cho bạn vào.", exp: "Đổi 'Bring..., or' thành 'Unless you bring...,'." },
+            { id: 70, type: 2, orig: "Fix the roof soon, or the rain will leak into the house.", prompt: "Unless we...", ans: "Unless we fix the roof soon, the rain will leak into the house.", alts: [], viOrig: "Sửa mái nhà sớm đi, nếu không mưa sẽ dột vào nhà.", viAns: "Nếu chúng ta không sửa mái nhà sớm, mưa sẽ dột vào nhà.", exp: "Dùng chủ ngữ gợi ý 'we' ➔ 'Unless we fix the roof soon'." },
+            { id: 71, type: 2, orig: "Read the questions carefully, or you will choose the wrong answers.", prompt: "Unless you...", ans: "Unless you read the questions carefully, you will choose the wrong answers.", alts: [], viOrig: "Đọc kỹ câu hỏi đi, nếu không bạn sẽ chọn sai đáp án.", viAns: "Nếu bạn không đọc kỹ câu hỏi, bạn sẽ chọn sai đáp án.", exp: "Mệnh đề Unless khẳng định: 'Unless you read the questions carefully'." },
+            { id: 72, type: 2, orig: "Turn down the music, or the neighbors will complain.", prompt: "Unless you...", ans: "Unless you turn down the music, the neighbors will complain.", alts: [], viOrig: "Vặn nhỏ nhạc xuống đi, nếu không hàng xóm sẽ phàn nàn.", viAns: "Nếu bạn không vặn nhỏ nhạc xuống, hàng xóm sẽ phàn nàn.", exp: "Bỏ 'or', thêm 'Unless you' vào đầu câu." },
+            { id: 73, type: 2, orig: "Have a good rest, or you won't have enough energy tomorrow.", prompt: "Unless you...", ans: "Unless you have a good rest, you won't have enough energy tomorrow.", alts: ["Unless you have a good rest, you will not have enough energy tomorrow."], viOrig: "Nghỉ ngơi thật tốt đi, nếu không ngày mai bạn sẽ không có đủ năng lượng.", viAns: "Nếu bạn không nghỉ ngơi thật tốt, ngày mai bạn sẽ không có đủ năng lượng.", exp: "Sau Unless dùng động từ nguyên mẫu 'have' với chủ ngữ 'you'." },
+            { id: 74, type: 2, orig: "Pay the electricity bill today, or they will cut off the power.", prompt: "Unless you...", ans: "Unless you pay the electricity bill today, they will cut off the power.", alts: [], viOrig: "Thanh toán hóa đơn tiền điện hôm nay đi, nếu không họ sẽ cắt điện.", viAns: "Nếu bạn không thanh toán hóa đơn tiền điện hôm nay, họ sẽ cắt điện.", exp: "Đổi 'Pay..., or' thành 'Unless you pay...,'." },
+            { id: 75, type: 2, orig: "Walk faster, or we will arrive after the show starts.", prompt: "Unless we...", ans: "Unless we walk faster, we will arrive after the show starts.", alts: [], viOrig: "Đi bộ nhanh hơn đi, nếu không chúng ta sẽ đến sau khi buổi diễn bắt đầu.", viAns: "Nếu chúng ta không đi bộ nhanh hơn, chúng ta sẽ đến sau khi buổi diễn bắt đầu.", exp: "Chủ ngữ vế sau là 'we' ➔ 'Unless we walk faster'." },
+            { id: 76, type: 2, orig: "Put on sunscreen, or you will get sunburnt.", prompt: "Unless you...", ans: "Unless you put on sunscreen, you will get sunburnt.", alts: [], viOrig: "Thoa kem chống nắng đi, nếu không bạn sẽ bị cháy nắng.", viAns: "Nếu bạn không thoa kem chống nắng, bạn sẽ bị cháy nắng.", exp: "Mệnh đề Unless: 'Unless you put on sunscreen'." },
+            { id: 77, type: 2, orig: "Be on time, or the boss will be disappointed.", prompt: "Unless you...", ans: "Unless you are on time, the boss will be disappointed.", alts: [], viOrig: "Đến đúng giờ đi, nếu không sếp sẽ thất vọng.", viAns: "Nếu bạn không đến đúng giờ, sếp sẽ thất vọng.", exp: "Động từ to be 'Be' chia thành 'are' sau 'Unless you'." },
+            { id: 78, type: 2, orig: "Use a dictionary, or you won't know the meaning of this word.", prompt: "Unless you...", ans: "Unless you use a dictionary, you won't know the meaning of this word.", alts: ["Unless you use a dictionary, you will not know the meaning of this word."], viOrig: "Dùng từ điển đi, nếu không bạn sẽ không biết nghĩa của từ này.", viAns: "Nếu bạn không dùng từ điển, bạn sẽ không biết nghĩa của từ này.", exp: "Đổi 'Use a dictionary, or' thành 'Unless you use a dictionary,'." },
+            { id: 79, type: 2, orig: "Stay calm, or you will make the situation worse.", prompt: "Unless you...", ans: "Unless you stay calm, you will make the situation worse.", alts: [], viOrig: "Giữ bình tĩnh đi, nếu không bạn sẽ làm tình hình tệ hơn.", viAns: "Nếu bạn không giữ bình tĩnh, bạn sẽ làm tình hình tệ hơn.", exp: "Sau Unless chia khẳng định 'stay calm'." },
+            { id: 80, type: 2, orig: "Help me with this heavy box, or I won't be able to lift it.", prompt: "Unless you...", ans: "Unless you help me with this heavy box, I won't be able to lift it.", alts: ["Unless you help me with this heavy box, I will not be able to lift it."], viOrig: "Giúp tôi bê chiếc hộp nặng này đi, nếu không tôi sẽ không thể nhấc nó lên.", viAns: "Nếu bạn không giúp tôi bê chiếc hộp nặng này, tôi sẽ không thể nhấc nó lên.", exp: "Chủ ngữ ngầm người nghe là 'you' ➔ 'Unless you help me...'." },
+            { id: 81, type: 2, orig: "Go now, or you won't see her before she leaves.", prompt: "Unless you...", ans: "Unless you go now, you won't see her before she leaves.", alts: ["Unless you go now, you will not see her before she leaves."], viOrig: "Đi ngay bây giờ đi, nếu không bạn sẽ không gặp được cô ấy trước khi cô ấy rời đi.", viAns: "Nếu bạn không đi ngay bây giờ, bạn sẽ không gặp được cô ấy trước khi cô ấy rời đi.", exp: "Đổi 'Go now, or' thành 'Unless you go now,'." },
+            { id: 82, type: 2, orig: "Save water, or we will face a water shortage.", prompt: "Unless we...", ans: "Unless we save water, we will face a water shortage.", alts: [], viOrig: "Tiết kiệm nước đi, nếu không chúng ta sẽ đối mặt với tình trạng thiếu nước.", viAns: "Nếu chúng ta không tiết kiệm nước, chúng ta sẽ đối mặt với tình trạng thiếu nước.", exp: "Chủ ngữ vế sau là 'we' ➔ 'Unless we save water'." },
+            { id: 83, type: 2, orig: "Wear glasses, or you can't see the board clearly.", prompt: "Unless you...", ans: "Unless you wear glasses, you can't see the board clearly.", alts: ["Unless you wear glasses, you cannot see the board clearly."], viOrig: "Đeo kính vào đi, nếu không bạn không thể nhìn rõ bảng.", viAns: "Nếu bạn không đeo kính, bạn không thể nhìn rõ bảng.", exp: "Mệnh đề Unless: 'Unless you wear glasses'." },
+            { id: 84, type: 2, orig: "Finish your meal, or you won't get any dessert.", prompt: "Unless you...", ans: "Unless you finish your meal, you won't get any dessert.", alts: ["Unless you finish your meal, you will not get any dessert."], viOrig: "Ăn hết bữa của con đi, nếu không con sẽ không có món tráng miệng đâu.", viAns: "Nếu con không ăn hết bữa, con sẽ không có món tráng miệng.", exp: "Sau Unless chia khẳng định 'finish'." },
+            { id: 85, type: 2, orig: "Ask for directions, or we will drive in circles.", prompt: "Unless we...", ans: "Unless we ask for directions, we will drive in circles.", alts: [], viOrig: "Hỏi đường đi, nếu không chúng ta sẽ lái xe lòng vòng.", viAns: "Nếu chúng ta không hỏi đường, chúng ta sẽ lái xe lòng vòng.", exp: "Dùng chủ ngữ 'we' ➔ 'Unless we ask for directions'." },
+            { id: 86, type: 2, orig: "Be honest with your parents, or they won't trust you.", prompt: "Unless you...", ans: "Unless you are honest with your parents, they won't trust you.", alts: ["Unless you are honest with your parents, they will not trust you."], viOrig: "Thành thật với bố mẹ đi, nếu không họ sẽ không tin bạn.", viAns: "Nếu bạn không thành thật với bố mẹ, họ sẽ không tin bạn.", exp: "Động từ 'Be' đổi thành 'are' sau 'Unless you'." },
+            { id: 87, type: 2, orig: "Keep practicing, or you will forget how to play the guitar.", prompt: "Unless you...", ans: "Unless you keep practicing, you will forget how to play the guitar.", alts: [], viOrig: "Tiếp tục luyện tập đi, nếu không bạn sẽ quên cách chơi đàn guitar.", viAns: "Nếu bạn không tiếp tục luyện tập, bạn sẽ quên cách chơi đàn guitar.", exp: "Đổi 'Keep practicing, or' thành 'Unless you keep practicing,'." },
+            { id: 88, type: 2, orig: "Take notes during the lecture, or you won't remember the main points.", prompt: "Unless you...", ans: "Unless you take notes during the lecture, you won't remember the main points.", alts: ["Unless you take notes during the lecture, you will not remember the main points."], viOrig: "Ghi chép trong suốt bài giảng, nếu không bạn sẽ không nhớ các ý chính.", viAns: "Nếu bạn không ghi chép trong suốt bài giảng, bạn sẽ không nhớ các ý chính.", exp: "Mệnh đề Unless khẳng định: 'Unless you take notes...'." },
+            { id: 89, type: 2, orig: "Close the window, or mosquitoes will fly into the room.", prompt: "Unless you...", ans: "Unless you close the window, mosquitoes will fly into the room.", alts: [], viOrig: "Đóng cửa sổ lại đi, nếu không muỗi sẽ bay vào phòng.", viAns: "Nếu bạn không đóng cửa sổ, muỗi sẽ bay vào phòng.", exp: "Bỏ 'or', thêm 'Unless you' vào trước 'close'." },
+            { id: 90, type: 2, orig: "Buy the tickets now, or they will be sold out.", prompt: "Unless you...", ans: "Unless you buy the tickets now, they will be sold out.", alts: [], viOrig: "Mua vé ngay bây giờ đi, nếu không chúng sẽ bán hết.", viAns: "Nếu bạn không mua vé ngay bây giờ, chúng sẽ bán hết.", exp: "Đổi 'Buy..., or' thành 'Unless you buy...,'." },
+            { id: 91, type: 2, orig: "Check the weather forecast, or our picnic might be ruined.", prompt: "Unless we...", ans: "Unless we check the weather forecast, our picnic might be ruined.", alts: [], viOrig: "Kiểm tra dự báo thời tiết đi, nếu không chuyến dã ngoại của chúng ta có thể bị hỏng.", viAns: "Nếu chúng ta không kiểm tra dự báo thời tiết, chuyến dã ngoại của chúng ta có thể bị hỏng.", exp: "Dùng chủ ngữ 'we' ➔ 'Unless we check the weather forecast'." },
+            { id: 92, type: 2, orig: "Warm up before swimming, or you may get a cramp.", prompt: "Unless you...", ans: "Unless you warm up before swimming, you may get a cramp.", alts: [], viOrig: "Khởi động trước khi bơi, nếu không bạn có thể bị chuột rút.", viAns: "Nếu bạn không khởi động trước khi bơi, bạn có thể bị chuột rút.", exp: "Mệnh đề Unless: 'Unless you warm up before swimming'." },
+            { id: 93, type: 2, orig: "Plant more trees, or air pollution will become worse.", prompt: "Unless we...", ans: "Unless we plant more trees, air pollution will become worse.", alts: [], viOrig: "Trồng nhiều cây xanh hơn đi, nếu không ô nhiễm không khí sẽ trở nên tệ hơn.", viAns: "Nếu chúng ta không trồng nhiều cây xanh hơn, ô nhiễm không khí sẽ trở nên tệ hơn.", exp: "Chủ ngữ gợi ý là 'we' ➔ 'Unless we plant more trees'." },
+            { id: 94, type: 2, orig: "Set an alarm, or you will oversleep tomorrow morning.", prompt: "Unless you...", ans: "Unless you set an alarm, you will oversleep tomorrow morning.", alts: [], viOrig: "Đặt báo thức đi, nếu không sáng mai bạn sẽ ngủ quên.", viAns: "Nếu bạn không đặt báo thức, sáng mai bạn sẽ ngủ quên.", exp: "Đổi 'Set an alarm, or' thành 'Unless you set an alarm,'." },
+            { id: 95, type: 2, orig: "Speak slowly, or the foreigners won't understand you.", prompt: "Unless you...", ans: "Unless you speak slowly, the foreigners won't understand you.", alts: ["Unless you speak slowly, the foreigners will not understand you."], viOrig: "Nói chậm thôi, nếu không người nước ngoài sẽ không hiểu bạn.", viAns: "Nếu bạn không nói chậm, người nước ngoài sẽ không hiểu bạn.", exp: "Sau Unless dùng động từ khẳng định 'speak slowly'." },
+            { id: 96, type: 2, orig: "Invite her to the party, or she will feel left out.", prompt: "Unless you...", ans: "Unless you invite her to the party, she will feel left out.", alts: [], viOrig: "Mời cô ấy đến bữa tiệc đi, nếu không cô ấy sẽ cảm thấy bị bỏ rơi.", viAns: "Nếu bạn không mời cô ấy đến bữa tiệc, cô ấy sẽ cảm thấy bị bỏ rơi.", exp: "Mệnh đề Unless: 'Unless you invite her to the party'." },
+            { id: 97, type: 2, orig: "Clean your shoes, or you can't enter the house.", prompt: "Unless you...", ans: "Unless you clean your shoes, you can't enter the house.", alts: ["Unless you clean your shoes, you cannot enter the house."], viOrig: "Lau sạch giày đi, nếu không bạn không thể vào nhà.", viAns: "Nếu bạn không lau sạch giày, bạn không thể vào nhà.", exp: "Đổi 'Clean your shoes, or' thành 'Unless you clean your shoes,'." },
+            { id: 98, type: 2, orig: "Repair the bicycle, or you will have to walk to school.", prompt: "Unless you...", ans: "Unless you repair the bicycle, you will have to walk to school.", alts: [], viOrig: "Sửa chiếc xe đạp đi, nếu không bạn sẽ phải đi bộ đến trường.", viAns: "Nếu bạn không sửa chiếc xe đạp, bạn sẽ phải đi bộ đến trường.", exp: "Sau Unless chia khẳng định 'repair'." },
+            { id: 99, type: 2, orig: "Be patient, or you will give up easily.", prompt: "Unless you...", ans: "Unless you are patient, you will give up easily.", alts: [], viOrig: "Kiên nhẫn đi, nếu không bạn sẽ dễ dàng bỏ cuộc.", viAns: "Nếu bạn không kiên nhẫn, bạn sẽ dễ dàng bỏ cuộc.", exp: "Động từ to be 'Be' đổi thành 'are' sau 'Unless you'." },
+            { id: 100, type: 2, orig: "Submit your essay before Friday, or the teacher won't accept it.", prompt: "Unless you...", ans: "Unless you submit your essay before Friday, the teacher won't accept it.", alts: ["Unless you submit your essay before Friday, the teacher will not accept it."], viOrig: "Nộp bài luận trước thứ Sáu, nếu không giáo viên sẽ không chấp nhận nó.", viAns: "Nếu bạn không nộp bài luận trước thứ Sáu, giáo viên sẽ không chấp nhận nó.", exp: "Mệnh đề Unless: 'Unless you submit your essay before Friday'." },
+
+            // ================= DẠNG 3: IF -> UNLESS (50 CÂU: 101 - 150) =================
+            { id: 101, type: 3, orig: "If it doesn't rain tomorrow, we will go camping.", prompt: "Unless...", ans: "Unless it rains tomorrow, we will go camping.", alts: [], viOrig: "Nếu ngày mai trời không mưa, chúng ta sẽ đi cắm trại.", viAns: "Trừ khi ngày mai trời mưa, chúng ta sẽ đi cắm trại.", exp: "If + S + doesn't + V0 ➔ Unless + S + V(s/es). Bỏ 'doesn't', thêm 's' vào 'rain' ➔ 'rains'." },
+            { id: 102, type: 3, orig: "If you don't study hard, you will fail the test.", prompt: "Unless...", ans: "Unless you study hard, you will fail the test.", alts: [], viOrig: "Nếu bạn không học chăm chỉ, bạn sẽ trượt bài kiểm tra.", viAns: "Nếu bạn không học chăm chỉ, bạn sẽ trượt bài kiểm tra.", exp: "If + you + don't + V0 ➔ Unless + you + V0. Bỏ 'don't', giữ nguyên 'study'." },
+            { id: 103, type: 3, orig: "If she doesn't hurry, she will miss the flight.", prompt: "Unless...", ans: "Unless she hurries, she will miss the flight.", alts: [], viOrig: "Nếu cô ấy không nhanh lên, cô ấy sẽ lỡ chuyến bay.", viAns: "Nếu cô ấy không nhanh lên, cô ấy sẽ lỡ chuyến bay.", exp: "Chủ ngữ 'she' ngôi thứ 3 số ít ➔ bỏ 'doesn't', đổi 'hurry' thành 'hurries'." },
+            { id: 104, type: 3, orig: "If he doesn't apologize, I won't forgive him.", prompt: "Unless...", ans: "Unless he apologizes, I won't forgive him.", alts: ["Unless he apologizes, I will not forgive him."], viOrig: "Nếu anh ấy không xin lỗi, tôi sẽ không tha thứ cho anh ấy.", viAns: "Nếu anh ấy không xin lỗi, tôi sẽ không tha thứ cho anh ấy.", exp: "Bỏ 'doesn't', chia động từ 'apologize' với chủ ngữ 'he' thành 'apologizes'." },
+            { id: 105, type: 3, orig: "If you aren't careful, you will cut yourself.", prompt: "Unless...", ans: "Unless you are careful, you will cut yourself.", alts: [], viOrig: "Nếu bạn không cẩn thận, bạn sẽ tự làm đứt tay.", viAns: "Nếu bạn không cẩn thận, bạn sẽ tự làm đứt tay.", exp: "Đổi phủ định 'aren't' thành khẳng định 'are' sau Unless." },
+            { id: 106, type: 3, orig: "If we don't leave now, we will be late.", prompt: "Unless...", ans: "Unless we leave now, we will be late.", alts: [], viOrig: "Nếu chúng ta không rời đi ngay bây giờ, chúng ta sẽ bị trễ.", viAns: "Nếu chúng ta không rời đi ngay bây giờ, chúng ta sẽ bị trễ.", exp: "If we don't leave ➔ Unless we leave." },
+            { id: 107, type: 3, orig: "If they don't invite me, I won't go to the party.", prompt: "Unless...", ans: "Unless they invite me, I won't go to the party.", alts: ["Unless they invite me, I will not go to the party."], viOrig: "Nếu họ không mời tôi, tôi sẽ không đến bữa tiệc.", viAns: "Nếu họ không mời tôi, tôi sẽ không đến bữa tiệc.", exp: "Bỏ 'don't', giữ nguyên động từ 'invite' với chủ ngữ 'they'." },
+            { id: 108, type: 3, orig: "If Tom doesn't finish his homework, he can't watch TV.", prompt: "Unless...", ans: "Unless Tom finishes his homework, he can't watch TV.", alts: ["Unless Tom finishes his homework, he cannot watch TV."], viOrig: "Nếu Tom không làm xong bài tập về nhà, cậu ấy không thể xem TV.", viAns: "Nếu Tom không làm xong bài tập về nhà, cậu ấy không thể xem TV.", exp: "Chủ ngữ 'Tom' số ít ➔ bỏ 'doesn't', thêm 'es' vào 'finish' thành 'finishes'." },
+            { id: 109, type: 3, orig: "If you don't water the trees, they will die.", prompt: "Unless...", ans: "Unless you water the trees, they will die.", alts: [], viOrig: "Nếu bạn không tưới cây, chúng sẽ chết.", viAns: "Nếu bạn không tưới cây, chúng sẽ chết.", exp: "If you don't water ➔ Unless you water." },
+            { id: 110, type: 3, orig: "If my father doesn't come back soon, we will have dinner without him.", prompt: "Unless...", ans: "Unless my father comes back soon, we will have dinner without him.", alts: [], viOrig: "Nếu bố tôi không về sớm, chúng tôi sẽ ăn tối mà không có bố.", viAns: "Nếu bố tôi không về sớm, chúng tôi sẽ ăn tối mà không có bố.", exp: "Chủ ngữ 'my father' số ít ➔ bỏ 'doesn't', đổi 'come' thành 'comes'." },
+            { id: 111, type: 3, orig: "If you study hard, you will pass the exam.", prompt: "Unless...", ans: "Unless you study hard, you won't pass the exam.", alts: ["Unless you study hard, you will not pass the exam."], viOrig: "Nếu bạn học chăm chỉ, bạn sẽ đậu kỳ thi.", viAns: "Nếu bạn không học chăm chỉ, bạn sẽ không đậu kỳ thi.", exp: "Mệnh đề If KHẲNG ĐỊNH ➔ Khi đổi sang Unless, phải đổi nghĩa vế chính sang PHỦ ĐỊNH ('will pass' ➔ 'won't pass')." },
+            { id: 112, type: 3, orig: "If it rains, we will stay at home.", prompt: "Unless...", ans: "Unless it rains, we won't stay at home.", alts: ["Unless it rains, we will not stay at home."], viOrig: "Nếu trời mưa, chúng tôi sẽ ở nhà.", viAns: "Trừ khi trời mưa, chúng tôi sẽ không ở nhà.", exp: "Mệnh đề If khẳng định ('If it rains') ➔ giữ nguyên 'Unless it rains', vế sau đổi 'will stay' thành 'won't stay'." },
+            { id: 113, type: 3, orig: "If she works hard, she will get a promotion.", prompt: "Unless...", ans: "Unless she works hard, she won't get a promotion.", alts: ["Unless she works hard, she will not get a promotion."], viOrig: "Nếu cô ấy làm việc chăm chỉ, cô ấy sẽ được thăng chức.", viAns: "Nếu cô ấy không làm việc chăm chỉ, cô ấy sẽ không được thăng chức.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will get' thành 'won't get'." },
+            { id: 114, type: 3, orig: "If you have a ticket, you can enter the stadium.", prompt: "Unless...", ans: "Unless you have a ticket, you can't enter the stadium.", alts: ["Unless you have a ticket, you cannot enter the stadium."], viOrig: "Nếu bạn có vé, bạn có thể vào sân vận động.", viAns: "Nếu bạn không có vé, bạn không thể vào sân vận động.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'can enter' thành 'can't enter'." },
+            { id: 115, type: 3, orig: "If he arrives on time, we will start the meeting.", prompt: "Unless...", ans: "Unless he arrives on time, we won't start the meeting.", alts: ["Unless he arrives on time, we will not start the meeting."], viOrig: "Nếu anh ấy đến đúng giờ, chúng ta sẽ bắt đầu cuộc họp.", viAns: "Nếu anh ấy không đến đúng giờ, chúng ta sẽ không bắt đầu cuộc họp.", exp: "Đổi 'will start' ở vế chính sang phủ định 'won't start'." },
+            { id: 116, type: 3, orig: "If you don't wear a sweater, you will feel cold.", prompt: "Unless...", ans: "Unless you wear a sweater, you will feel cold.", alts: [], viOrig: "Nếu bạn không mặc áo len, bạn sẽ cảm thấy lạnh.", viAns: "Nếu bạn không mặc áo len, bạn sẽ cảm thấy lạnh.", exp: "Mệnh đề If phủ định ➔ bỏ 'don't', giữ nguyên vế chính." },
+            { id: 117, type: 3, orig: "If Mary doesn't practice the piano, she won't play well.", prompt: "Unless...", ans: "Unless Mary practices the piano, she won't play well.", alts: ["Unless Mary practices the piano, she will not play well."], viOrig: "Nếu Mary không luyện tập đàn piano, cô ấy sẽ không chơi hay.", viAns: "Nếu Mary không luyện tập đàn piano, cô ấy sẽ không chơi hay.", exp: "Bỏ 'doesn't', chia 'practice' với chủ ngữ 'Mary' thành 'practices'." },
+            { id: 118, type: 3, orig: "If the weather isn't nice, we won't go to the beach.", prompt: "Unless...", ans: "Unless the weather is nice, we won't go to the beach.", alts: ["Unless the weather is nice, we will not go to the beach."], viOrig: "Nếu thời tiết không đẹp, chúng tôi sẽ không đi biển.", viAns: "Nếu thời tiết không đẹp, chúng tôi sẽ không đi biển.", exp: "Đổi 'isn't' thành 'is' trong mệnh đề Unless." },
+            { id: 119, type: 3, orig: "If you don't tell me what's wrong, I can't help you.", prompt: "Unless...", ans: "Unless you tell me what's wrong, I can't help you.", alts: ["Unless you tell me what's wrong, I cannot help you."], viOrig: "Nếu bạn không nói cho tôi biết có chuyện gì, tôi không thể giúp bạn.", viAns: "Nếu bạn không nói cho tôi biết có chuyện gì, tôi không thể giúp bạn.", exp: "If you don't tell ➔ Unless you tell." },
+            { id: 120, type: 3, orig: "If John doesn't get up early, he will miss the school bus.", prompt: "Unless...", ans: "Unless John gets up early, he will miss the school bus.", alts: [], viOrig: "Nếu John không dậy sớm, cậu ấy sẽ lỡ xe buýt trường.", viAns: "Nếu John không dậy sớm, cậu ấy sẽ lỡ xe buýt trường.", exp: "Bỏ 'doesn't', thêm 's' vào 'get' ➔ 'gets up'." },
+            { id: 121, type: 3, orig: "If we don't protect endangered species, they will become extinct.", prompt: "Unless...", ans: "Unless we protect endangered species, they will become extinct.", alts: [], viOrig: "Nếu chúng ta không bảo vệ các loài có nguy cơ tuyệt chủng, chúng sẽ tuyệt chủng.", viAns: "Nếu chúng ta không bảo vệ các loài có nguy cơ tuyệt chủng, chúng sẽ tuyệt chủng.", exp: "If we don't protect ➔ Unless we protect." },
+            { id: 122, type: 3, orig: "If you exercise regularly, you will be healthy.", prompt: "Unless...", ans: "Unless you exercise regularly, you won't be healthy.", alts: ["Unless you exercise regularly, you will not be healthy."], viOrig: "Nếu bạn tập thể dục thường xuyên, bạn sẽ khỏe mạnh.", viAns: "Nếu bạn không tập thể dục thường xuyên, bạn sẽ không khỏe mạnh.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will be' thành 'won't be'." },
+            { id: 123, type: 3, orig: "If she doesn't take this medicine, she won't get better.", prompt: "Unless...", ans: "Unless she takes this medicine, she won't get better.", alts: ["Unless she takes this medicine, she will not get better."], viOrig: "Nếu cô ấy không uống thuốc này, cô ấy sẽ không khá hơn.", viAns: "Nếu cô ấy không uống thuốc này, cô ấy sẽ không khá hơn.", exp: "Bỏ 'doesn't', chia 'take' thành 'takes'." },
+            { id: 124, type: 3, orig: "If you don't save energy, you will have to pay a high bill.", prompt: "Unless...", ans: "Unless you save energy, you will have to pay a high bill.", alts: [], viOrig: "Nếu bạn không tiết kiệm năng lượng, bạn sẽ phải trả hóa đơn cao.", viAns: "Nếu bạn không tiết kiệm năng lượng, bạn sẽ phải trả hóa đơn cao.", exp: "If you don't save ➔ Unless you save." },
+            { id: 125, type: 3, orig: "If he doesn't stop smoking, his health will get worse.", prompt: "Unless...", ans: "Unless he stops smoking, his health will get worse.", alts: [], viOrig: "Nếu anh ấy không bỏ thuốc lá, sức khỏe của anh ấy sẽ tệ hơn.", viAns: "Nếu anh ấy không bỏ thuốc lá, sức khỏe của anh ấy sẽ tệ hơn.", exp: "Bỏ 'doesn't', chia 'stop' thành 'stops'." },
+            { id: 126, type: 3, orig: "If I have enough time, I will visit you.", prompt: "Unless...", ans: "Unless I have enough time, I won't visit you.", alts: ["Unless I have enough time, I will not visit you."], viOrig: "Nếu tôi có đủ thời gian, tôi sẽ đến thăm bạn.", viAns: "Nếu tôi không có đủ thời gian, tôi sẽ không đến thăm bạn.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will visit' thành 'won't visit'." },
+            { id: 127, type: 3, orig: "If they don't repair the road, traffic will be terrible.", prompt: "Unless...", ans: "Unless they repair the road, traffic will be terrible.", alts: [], viOrig: "Nếu họ không sửa con đường, giao thông sẽ rất tệ.", viAns: "Nếu họ không sửa con đường, giao thông sẽ rất tệ.", exp: "If they don't repair ➔ Unless they repair." },
+            { id: 128, type: 3, orig: "If you aren't 18 years old, you can't drive a car.", prompt: "Unless...", ans: "Unless you are 18 years old, you can't drive a car.", alts: ["Unless you are 18 years old, you cannot drive a car."], viOrig: "Nếu bạn chưa đủ 18 tuổi, bạn không thể lái ô tô.", viAns: "Nếu bạn chưa đủ 18 tuổi, bạn không thể lái ô tô.", exp: "Đổi 'aren't' thành 'are' sau Unless." },
+            { id: 129, type: 3, orig: "If she doesn't pass the driving test, she will take it again.", prompt: "Unless...", ans: "Unless she passes the driving test, she will take it again.", alts: [], viOrig: "Nếu cô ấy không đậu kỳ thi lái xe, cô ấy sẽ thi lại.", viAns: "Nếu cô ấy không đậu kỳ thi lái xe, cô ấy sẽ thi lại.", exp: "Bỏ 'doesn't', chia 'pass' thành 'passes'." },
+            { id: 130, type: 3, orig: "If you listen carefully, you will understand the rule.", prompt: "Unless...", ans: "Unless you listen carefully, you won't understand the rule.", alts: ["Unless you listen carefully, you will not understand the rule."], viOrig: "Nếu bạn lắng nghe cẩn thận, bạn sẽ hiểu quy tắc.", viAns: "Nếu bạn không lắng nghe cẩn thận, bạn sẽ không hiểu quy tắc.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will understand' thành 'won't understand'." },
+            { id: 131, type: 3, orig: "If the bus doesn't come soon, we will walk home.", prompt: "Unless...", ans: "Unless the bus comes soon, we will walk home.", alts: [], viOrig: "Nếu xe buýt không đến sớm, chúng tôi sẽ đi bộ về nhà.", viAns: "Nếu xe buýt không đến sớm, chúng tôi sẽ đi bộ về nhà.", exp: "Chủ ngữ 'the bus' số ít ➔ bỏ 'doesn't', đổi 'come' thành 'comes'." },
+            { id: 132, type: 3, orig: "If you don't book a table, the restaurant will be full.", prompt: "Unless...", ans: "Unless you book a table, the restaurant will be full.", alts: [], viOrig: "Nếu bạn không đặt bàn trước, nhà hàng sẽ kín chỗ.", viAns: "Nếu bạn không đặt bàn trước, nhà hàng sẽ kín chỗ.", exp: "If you don't book ➔ Unless you book." },
+            { id: 133, type: 3, orig: "If he doesn't wear glasses, he can't read small print.", prompt: "Unless...", ans: "Unless he wears glasses, he can't read small print.", alts: ["Unless he wears glasses, he cannot read small print."], viOrig: "Nếu anh ấy không đeo kính, anh ấy không thể đọc chữ nhỏ.", viAns: "Nếu anh ấy không đeo kính, anh ấy không thể đọc chữ nhỏ.", exp: "Bỏ 'doesn't', thêm 's' vào 'wear' ➔ 'wears'." },
+            { id: 134, type: 3, orig: "If we recycle more, we will reduce pollution.", prompt: "Unless...", ans: "Unless we recycle more, we won't reduce pollution.", alts: ["Unless we recycle more, we will not reduce pollution."], viOrig: "Nếu chúng ta tái chế nhiều hơn, chúng ta sẽ giảm ô nhiễm.", viAns: "Nếu chúng ta không tái chế nhiều hơn, chúng ta sẽ không giảm ô nhiễm.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will reduce' thành 'won't reduce'." },
+            { id: 135, type: 3, orig: "If you don't charge your laptop, it will shut down.", prompt: "Unless...", ans: "Unless you charge your laptop, it will shut down.", alts: [], viOrig: "Nếu bạn không sạc laptop, nó sẽ tắt nguồn.", viAns: "Nếu bạn không sạc laptop, nó sẽ tắt nguồn.", exp: "If you don't charge ➔ Unless you charge." },
+            { id: 136, type: 3, orig: "If Sarah doesn't call me tonight, I will call her tomorrow.", prompt: "Unless...", ans: "Unless Sarah calls me tonight, I will call her tomorrow.", alts: [], viOrig: "Nếu tối nay Sarah không gọi cho tôi, ngày mai tôi sẽ gọi cho cô ấy.", viAns: "Nếu tối nay Sarah không gọi cho tôi, ngày mai tôi sẽ gọi cho cô ấy.", exp: "Bỏ 'doesn't', thêm 's' vào 'call' ➔ 'calls'." },
+            { id: 137, type: 3, orig: "If you don't clean your teeth, you will get cavities.", prompt: "Unless...", ans: "Unless you clean your teeth, you will get cavities.", alts: [], viOrig: "Nếu bạn không vệ sinh răng miệng, bạn sẽ bị sâu răng.", viAns: "Nếu bạn không vệ sinh răng miệng, bạn sẽ bị sâu răng.", exp: "If you don't clean ➔ Unless you clean." },
+            { id: 138, type: 3, orig: "If the shop isn't open, we will come back later.", prompt: "Unless...", ans: "Unless the shop is open, we will come back later.", alts: [], viOrig: "Nếu cửa hàng không mở cửa, chúng tôi sẽ quay lại sau.", viAns: "Nếu cửa hàng không mở cửa, chúng tôi sẽ quay lại sau.", exp: "Đổi 'isn't' thành 'is' sau Unless." },
+            { id: 139, type: 3, orig: "If you help me, I will finish the work early.", prompt: "Unless...", ans: "Unless you help me, I won't finish the work early.", alts: ["Unless you help me, I will not finish the work early."], viOrig: "Nếu bạn giúp tôi, tôi sẽ hoàn thành công việc sớm.", viAns: "Nếu bạn không giúp tôi, tôi sẽ không hoàn thành công việc sớm.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will finish' thành 'won't finish'." },
+            { id: 140, type: 3, orig: "If Peter doesn't run faster, he will lose the race.", prompt: "Unless...", ans: "Unless Peter runs faster, he will lose the race.", alts: [], viOrig: "Nếu Peter không chạy nhanh hơn, cậu ấy sẽ thua cuộc đua.", viAns: "Nếu Peter không chạy nhanh hơn, cậu ấy sẽ thua cuộc đua.", exp: "Bỏ 'doesn't', chia 'run' thành 'runs'." },
+            { id: 141, type: 3, orig: "If you don't speak English with foreigners, you won't be fluent.", prompt: "Unless...", ans: "Unless you speak English with foreigners, you won't be fluent.", alts: ["Unless you speak English with foreigners, you will not be fluent."], viOrig: "Nếu bạn không nói tiếng Anh với người nước ngoài, bạn sẽ không trôi chảy.", viAns: "Nếu bạn không nói tiếng Anh với người nước ngoài, bạn sẽ không trôi chảy.", exp: "If you don't speak ➔ Unless you speak." },
+            { id: 142, type: 3, orig: "If it doesn't snow, we can drive to the mountains.", prompt: "Unless...", ans: "Unless it snows, we can drive to the mountains.", alts: [], viOrig: "Nếu trời không có tuyết, chúng ta có thể lái xe lên núi.", viAns: "Trừ khi trời có tuyết, chúng ta có thể lái xe lên núi.", exp: "Bỏ 'doesn't', chia 'snow' thành 'snows'." },
+            { id: 143, type: 3, orig: "If you don't follow the recipe, the cake won't taste good.", prompt: "Unless...", ans: "Unless you follow the recipe, the cake won't taste good.", alts: ["Unless you follow the recipe, the cake will not taste good."], viOrig: "Nếu bạn không làm theo công thức, chiếc bánh sẽ không ngon.", viAns: "Nếu bạn không làm theo công thức, chiếc bánh sẽ không ngon.", exp: "If you don't follow ➔ Unless you follow." },
+            { id: 144, type: 3, orig: "If she is busy, she won't join our trip.", prompt: "Unless...", ans: "Unless she is busy, she will join our trip.", alts: [], viOrig: "Nếu cô ấy bận, cô ấy sẽ không tham gia chuyến đi của chúng ta.", viAns: "Trừ khi cô ấy bận, cô ấy sẽ tham gia chuyến đi của chúng ta.", exp: "Mệnh đề If khẳng định ('If she is busy') ➔ vế chính đổi phủ định 'won't join' thành khẳng định 'will join'." },
+            { id: 145, type: 3, orig: "If you don't bring a raincoat, you will get wet.", prompt: "Unless...", ans: "Unless you bring a raincoat, you will get wet.", alts: [], viOrig: "Nếu bạn không mang áo mưa, bạn sẽ bị ướt.", viAns: "Nếu bạn không mang áo mưa, bạn sẽ bị ướt.", exp: "If you don't bring ➔ Unless you bring." },
+            { id: 146, type: 3, orig: "If he doesn't pay attention, he will miss the important news.", prompt: "Unless...", ans: "Unless he pays attention, he will miss the important news.", alts: [], viOrig: "Nếu anh ấy không chú ý, anh ấy sẽ bỏ lỡ tin tức quan trọng.", viAns: "Nếu anh ấy không chú ý, anh ấy sẽ bỏ lỡ tin tức quan trọng.", exp: "Bỏ 'doesn't', thêm 's' vào 'pay' ➔ 'pays'." },
+            { id: 147, type: 3, orig: "If we don't hurry, the shop will close.", prompt: "Unless...", ans: "Unless we hurry, the shop will close.", alts: [], viOrig: "Nếu chúng ta không nhanh lên, cửa hàng sẽ đóng cửa.", viAns: "Nếu chúng ta không nhanh lên, cửa hàng sẽ đóng cửa.", exp: "If we don't hurry ➔ Unless we hurry." },
+            { id: 148, type: 3, orig: "If you don't lock your bicycle, it may be stolen.", prompt: "Unless...", ans: "Unless you lock your bicycle, it may be stolen.", alts: [], viOrig: "Nếu bạn không khóa xe đạp, nó có thể bị đánh cắp.", viAns: "Nếu bạn không khóa xe đạp, nó có thể bị đánh cắp.", exp: "If you don't lock ➔ Unless you lock." },
+            { id: 149, type: 3, orig: "If they work together, they will finish the task quickly.", prompt: "Unless...", ans: "Unless they work together, they won't finish the task quickly.", alts: ["Unless they work together, they will not finish the task quickly."], viOrig: "Nếu họ làm việc cùng nhau, họ sẽ hoàn thành nhiệm vụ nhanh chóng.", viAns: "Nếu họ không làm việc cùng nhau, họ sẽ không hoàn thành nhiệm vụ nhanh chóng.", exp: "Mệnh đề If khẳng định ➔ vế chính đổi 'will finish' thành 'won't finish'." },
+            { id: 150, type: 3, orig: "If Anna doesn't get enough sleep, she will feel exhausted.", prompt: "Unless...", ans: "Unless Anna gets enough sleep, she will feel exhausted.", alts: [], viOrig: "Nếu Anna không ngủ đủ giấc, cô ấy sẽ cảm thấy kiệt sức.", viAns: "Nếu Anna không ngủ đủ giấc, cô ấy sẽ cảm thấy kiệt sức.", exp: "Bỏ 'doesn't', chia 'get' với chủ ngữ 'Anna' thành 'gets'." },
+
+            // ================= DẠNG 4: UNLESS -> IF (50 CÂU: 151 - 200) =================
+            { id: 151, type: 4, orig: "Unless you hurry up, you will be late for school.", prompt: "If you...", ans: "If you don't hurry up, you will be late for school.", alts: ["If you do not hurry up, you will be late for school."], viOrig: "Trừ khi bạn nhanh lên, bạn sẽ bị trễ học.", viAns: "Nếu bạn không nhanh lên, bạn sẽ bị trễ học.", exp: "Unless + S + V0 ➔ If + S + don't + V0. Mượn trợ động từ 'don't' cho chủ ngữ 'you'." },
+            { id: 152, type: 4, orig: "Unless it rains, we will go for a picnic.", prompt: "If it...", ans: "If it doesn't rain, we will go for a picnic.", alts: ["If it does not rain, we will go for a picnic."], viOrig: "Trừ khi trời mưa, chúng ta sẽ đi dã ngoại.", viAns: "Nếu trời không mưa, chúng ta sẽ đi dã ngoại.", exp: "Chủ ngữ 'it' ngôi thứ 3 số ít ➔ mượn 'doesn't' và đưa 'rains' về nguyên mẫu 'rain'." },
+            { id: 153, type: 4, orig: "Unless she studies hard, she won't pass the exam.", prompt: "If she...", ans: "If she doesn't study hard, she won't pass the exam.", alts: ["If she does not study hard, she will not pass the exam."], viOrig: "Nếu cô ấy không học chăm chỉ, cô ấy sẽ không đậu kỳ thi.", viAns: "Nếu cô ấy không học chăm chỉ, cô ấy sẽ không đậu kỳ thi.", exp: "Chủ ngữ 'she' số ít ➔ dùng 'doesn't study' (đưa 'studies' về nguyên mẫu 'study')." },
+            { id: 154, type: 4, orig: "Unless he apologizes, she will never speak to him again.", prompt: "If he...", ans: "If he doesn't apologize, she will never speak to him again.", alts: ["If he does not apologize, she will never speak to him again."], viOrig: "Nếu anh ấy không xin lỗi, cô ấy sẽ không bao giờ nói chuyện với anh ấy nữa.", viAns: "Nếu anh ấy không xin lỗi, cô ấy sẽ không bao giờ nói chuyện với anh ấy nữa.", exp: "Chủ ngữ 'he' ➔ dùng 'doesn't apologize' (bỏ 's' ở 'apologizes')." },
+            { id: 155, type: 4, orig: "Unless you are careful, you will break the glass.", prompt: "If you...", ans: "If you aren't careful, you will break the glass.", alts: ["If you are not careful, you will break the glass."], viOrig: "Nếu bạn không cẩn thận, bạn sẽ làm vỡ cái ly.", viAns: "Nếu bạn không cẩn thận, bạn sẽ làm vỡ cái ly.", exp: "Động từ to be 'are' đổi sang phủ định 'aren't' trong mệnh đề If." },
+            { id: 156, type: 4, orig: "Unless we leave now, we will miss the last train.", prompt: "If we...", ans: "If we don't leave now, we will miss the last train.", alts: ["If we do not leave now, we will miss the last train."], viOrig: "Nếu chúng ta không rời đi ngay bây giờ, chúng ta sẽ lỡ chuyến tàu cuối.", viAns: "Nếu chúng ta không rời đi ngay bây giờ, chúng ta sẽ lỡ chuyến tàu cuối.", exp: "Unless we leave ➔ If we don't leave." },
+            { id: 157, type: 4, orig: "Unless they water the flowers, they will die.", prompt: "If they...", ans: "If they don't water the flowers, they will die.", alts: ["If they do not water the flowers, they will die."], viOrig: "Nếu họ không tưới hoa, chúng sẽ chết.", viAns: "Nếu họ không tưới hoa, chúng sẽ chết.", exp: "Chủ ngữ 'they' ➔ mượn trợ động từ 'don't water'." },
+            { id: 158, type: 4, orig: "Unless Tom comes soon, we will leave without him.", prompt: "If Tom...", ans: "If Tom doesn't come soon, we will leave without him.", alts: ["If Tom does not come soon, we will leave without him."], viOrig: "Nếu Tom không đến sớm, chúng tôi sẽ rời đi mà không có cậu ấy.", viAns: "Nếu Tom không đến sớm, chúng tôi sẽ rời đi mà không có cậu ấy.", exp: "Chủ ngữ 'Tom' số ít ➔ dùng 'doesn't come' (đưa 'comes' về nguyên mẫu 'come')." },
+            { id: 159, type: 4, orig: "Unless you wear a warm coat, you will catch a cold.", prompt: "If you...", ans: "If you don't wear a warm coat, you will catch a cold.", alts: ["If you do not wear a warm coat, you will catch a cold."], viOrig: "Nếu bạn không mặc áo khoác ấm, bạn sẽ bị cảm lạnh.", viAns: "Nếu bạn không mặc áo khoác ấm, bạn sẽ bị cảm lạnh.", exp: "Unless you wear ➔ If you don't wear." },
+            { id: 160, type: 4, orig: "Unless the weather is good, we won't go hiking.", prompt: "If the weather...", ans: "If the weather isn't good, we won't go hiking.", alts: ["If the weather is not good, we will not go hiking."], viOrig: "Nếu thời tiết không tốt, chúng tôi sẽ không đi leo núi.", viAns: "Nếu thời tiết không tốt, chúng tôi sẽ không đi leo núi.", exp: "Động từ to be 'is' đổi thành 'isn't' trong mệnh đề If." },
+            { id: 161, type: 4, orig: "Unless you tell me the truth, I can't help you.", prompt: "If you...", ans: "If you don't tell me the truth, I can't help you.", alts: ["If you do not tell me the truth, I cannot help you."], viOrig: "Nếu bạn không nói cho tôi sự thật, tôi không thể giúp bạn.", viAns: "Nếu bạn không nói cho tôi sự thật, tôi không thể giúp bạn.", exp: "Unless you tell ➔ If you don't tell." },
+            { id: 162, type: 4, orig: "Unless my mother allows me, I can't go out tonight.", prompt: "If my mother...", ans: "If my mother doesn't allow me, I can't go out tonight.", alts: ["If my mother does not allow me, I cannot go out tonight."], viOrig: "Nếu mẹ tôi không cho phép, tối nay tôi không thể ra ngoài.", viAns: "Nếu mẹ tôi không cho phép, tối nay tôi không thể ra ngoài.", exp: "Chủ ngữ 'my mother' số ít ➔ dùng 'doesn't allow' (bỏ 's' ở 'allows')." },
+            { id: 163, type: 4, orig: "Unless you save money, you won't be able to buy a new phone.", prompt: "If you...", ans: "If you don't save money, you won't be able to buy a new phone.", alts: ["If you do not save money, you will not be able to buy a new phone."], viOrig: "Nếu bạn không tiết kiệm tiền, bạn sẽ không thể mua điện thoại mới.", viAns: "Nếu bạn không tiết kiệm tiền, bạn sẽ không thể mua điện thoại mới.", exp: "Unless you save ➔ If you don't save." },
+            { id: 164, type: 4, orig: "Unless he works harder, he will lose his job.", prompt: "If he...", ans: "If he doesn't work harder, he will lose his job.", alts: ["If he does not work harder, he will lose his job."], viOrig: "Nếu anh ấy không làm việc chăm chỉ hơn, anh ấy sẽ mất việc.", viAns: "Nếu anh ấy không làm việc chăm chỉ hơn, anh ấy sẽ mất việc.", exp: "Chủ ngữ 'he' ➔ dùng 'doesn't work' (bỏ 's' ở 'works')." },
+            { id: 165, type: 4, orig: "Unless you listen carefully, you won't understand the instructions.", prompt: "If you...", ans: "If you don't listen carefully, you won't understand the instructions.", alts: ["If you do not listen carefully, you will not understand the instructions."], viOrig: "Nếu bạn không lắng nghe cẩn thận, bạn sẽ không hiểu hướng dẫn.", viAns: "Nếu bạn không lắng nghe cẩn thận, bạn sẽ không hiểu hướng dẫn.", exp: "Unless you listen ➔ If you don't listen." },
+            { id: 166, type: 4, orig: "Unless we protect the environment, many animals will disappear.", prompt: "If we...", ans: "If we don't protect the environment, many animals will disappear.", alts: ["If we do not protect the environment, many animals will disappear."], viOrig: "Nếu chúng ta không bảo vệ môi trường, nhiều loài động vật sẽ biến mất.", viAns: "Nếu chúng ta không bảo vệ môi trường, nhiều loài động vật sẽ biến mất.", exp: "Unless we protect ➔ If we don't protect." },
+            { id: 167, type: 4, orig: "Unless she takes an umbrella, she will get wet.", prompt: "If she...", ans: "If she doesn't take an umbrella, she will get wet.", alts: ["If she does not take an umbrella, she will get wet."], viOrig: "Nếu cô ấy không mang theo ô, cô ấy sẽ bị ướt.", viAns: "Nếu cô ấy không mang theo ô, cô ấy sẽ bị ướt.", exp: "Chủ ngữ 'she' ➔ dùng 'doesn't take' (đưa 'takes' về nguyên mẫu 'take')." },
+            { id: 168, type: 4, orig: "Unless you do your homework, the teacher will punish you.", prompt: "If you...", ans: "If you don't do your homework, the teacher will punish you.", alts: ["If you do not do your homework, the teacher will punish you."], viOrig: "Nếu bạn không làm bài tập về nhà, giáo viên sẽ phạt bạn.", viAns: "Nếu bạn không làm bài tập về nhà, giáo viên sẽ phạt bạn.", exp: "Unless you do ➔ If you don't do." },
+            { id: 169, type: 4, orig: "Unless the train arrives soon, we will be late for the meeting.", prompt: "If the train...", ans: "If the train doesn't arrive soon, we will be late for the meeting.", alts: ["If the train does not arrive soon, we will be late for the meeting."], viOrig: "Nếu tàu không đến sớm, chúng ta sẽ bị trễ cuộc họp.", viAns: "Nếu tàu không đến sớm, chúng ta sẽ bị trễ cuộc họp.", exp: "Chủ ngữ 'the train' số ít ➔ dùng 'doesn't arrive'." },
+            { id: 170, type: 4, orig: "Unless you stop eating junk food, you will gain weight.", prompt: "If you...", ans: "If you don't stop eating junk food, you will gain weight.", alts: ["If you do not stop eating junk food, you will gain weight."], viOrig: "Nếu bạn không ngừng ăn đồ ăn vặt, bạn sẽ tăng cân.", viAns: "Nếu bạn không ngừng ăn đồ ăn vặt, bạn sẽ tăng cân.", exp: "Unless you stop ➔ If you don't stop." },
+            { id: 171, type: 4, orig: "Unless David practices every day, he won't win the competition.", prompt: "If David...", ans: "If David doesn't practice every day, he won't win the competition.", alts: ["If David does not practice every day, he will not win the competition."], viOrig: "Nếu David không luyện tập mỗi ngày, cậu ấy sẽ không thắng cuộc thi.", viAns: "Nếu David không luyện tập mỗi ngày, cậu ấy sẽ không thắng cuộc thi.", exp: "Chủ ngữ 'David' số ít ➔ dùng 'doesn't practice' (bỏ 's' ở 'practices')." },
+            { id: 172, type: 4, orig: "Unless you are invited, you shouldn't go to the party.", prompt: "If you...", ans: "If you aren't invited, you shouldn't go to the party.", alts: ["If you are not invited, you should not go to the party."], viOrig: "Nếu bạn không được mời, bạn không nên đến bữa tiệc.", viAns: "Nếu bạn không được mời, bạn không nên đến bữa tiệc.", exp: "Thể bị động hiện tại đơn 'are invited' đổi sang phủ định 'aren't invited'." },
+            { id: 173, type: 4, orig: "Unless we hurry, we won't catch the last ferry.", prompt: "If we...", ans: "If we don't hurry, we won't catch the last ferry.", alts: ["If we do not hurry, we will not catch the last ferry."], viOrig: "Nếu chúng ta không nhanh lên, chúng ta sẽ không bắt kịp chuyến phà cuối.", viAns: "Nếu chúng ta không nhanh lên, chúng ta sẽ không bắt kịp chuyến phà cuối.", exp: "Unless we hurry ➔ If we don't hurry." },
+            { id: 174, type: 4, orig: "Unless he wears a helmet, he will be fined.", prompt: "If he...", ans: "If he doesn't wear a helmet, he will be fined.", alts: ["If he does not wear a helmet, he will be fined."], viOrig: "Nếu anh ấy không đội mũ bảo hiểm, anh ấy sẽ bị phạt.", viAns: "Nếu anh ấy không đội mũ bảo hiểm, anh ấy sẽ bị phạt.", exp: "Chủ ngữ 'he' ➔ dùng 'doesn't wear' (bỏ 's' ở 'wears')." },
+            { id: 175, type: 4, orig: "Unless you read the instructions, you won't know how to use the machine.", prompt: "If you...", ans: "If you don't read the instructions, you won't know how to use the machine.", alts: ["If you do not read the instructions, you will not know how to use the machine."], viOrig: "Nếu bạn không đọc hướng dẫn, bạn sẽ không biết cách sử dụng chiếc máy.", viAns: "Nếu bạn không đọc hướng dẫn, bạn sẽ không biết cách sử dụng chiếc máy.", exp: "Unless you read ➔ If you don't read." },
+            { id: 176, type: 4, orig: "Unless she gets up early, she will miss breakfast.", prompt: "If she...", ans: "If she doesn't get up early, she will miss breakfast.", alts: ["If she does not get up early, she will miss breakfast."], viOrig: "Nếu cô ấy không dậy sớm, cô ấy sẽ bỏ lỡ bữa sáng.", viAns: "Nếu cô ấy không dậy sớm, cô ấy sẽ bỏ lỡ bữa sáng.", exp: "Chủ ngữ 'she' ➔ dùng 'doesn't get up' (bỏ 's' ở 'gets')." },
+            { id: 177, type: 4, orig: "Unless you turn off the tap, you will waste a lot of water.", prompt: "If you...", ans: "If you don't turn off the tap, you will waste a lot of water.", alts: ["If you do not turn off the tap, you will waste a lot of water."], viOrig: "Nếu bạn không khóa vòi nước, bạn sẽ lãng phí rất nhiều nước.", viAns: "Nếu bạn không khóa vòi nước, bạn sẽ lãng phí rất nhiều nước.", exp: "Unless you turn off ➔ If you don't turn off." },
+            { id: 178, type: 4, orig: "Unless they fix the car, we can't travel tomorrow.", prompt: "If they...", ans: "If they don't fix the car, we can't travel tomorrow.", alts: ["If they do not fix the car, we cannot travel tomorrow."], viOrig: "Nếu họ không sửa chiếc xe, ngày mai chúng ta không thể đi du lịch.", viAns: "Nếu họ không sửa chiếc xe, ngày mai chúng ta không thể đi du lịch.", exp: "Unless they fix ➔ If they don't fix." },
+            { id: 179, type: 4, orig: "Unless John studies medicine, he won't become a doctor.", prompt: "If John...", ans: "If John doesn't study medicine, he won't become a doctor.", alts: ["If John does not study medicine, he will not become a doctor."], viOrig: "Nếu John không học ngành y, cậu ấy sẽ không trở thành bác sĩ.", viAns: "Nếu John không học ngành y, cậu ấy sẽ không trở thành bác sĩ.", exp: "Chủ ngữ 'John' số ít ➔ dùng 'doesn't study' (đổi 'studies' về 'study')." },
+            { id: 180, type: 4, orig: "Unless you bring a map, you will get lost in the city.", prompt: "If you...", ans: "If you don't bring a map, you will get lost in the city.", alts: ["If you do not bring a map, you will get lost in the city."], viOrig: "Nếu bạn không mang theo bản đồ, bạn sẽ bị lạc trong thành phố.", viAns: "Nếu bạn không mang theo bản đồ, bạn sẽ bị lạc trong thành phố.", exp: "Unless you bring ➔ If you don't bring." },
+            { id: 181, type: 4, orig: "Unless the teacher explains it again, I won't understand.", prompt: "If the teacher...", ans: "If the teacher doesn't explain it again, I won't understand.", alts: ["If the teacher does not explain it again, I will not understand."], viOrig: "Nếu giáo viên không giải thích lại, tôi sẽ không hiểu.", viAns: "Nếu giáo viên không giải thích lại, tôi sẽ không hiểu.", exp: "Chủ ngữ 'the teacher' số ít ➔ dùng 'doesn't explain'." },
+            { id: 182, type: 4, orig: "Unless you keep quiet, you will disturb everyone.", prompt: "If you...", ans: "If you don't keep quiet, you will disturb everyone.", alts: ["If you do not keep quiet, you will disturb everyone."], viOrig: "Nếu bạn không giữ im lặng, bạn sẽ làm phiền mọi người.", viAns: "Nếu bạn không giữ im lặng, bạn sẽ làm phiền mọi người.", exp: "Unless you keep ➔ If you don't keep." },
+            { id: 183, type: 4, orig: "Unless she has enough money, she won't buy that dress.", prompt: "If she...", ans: "If she doesn't have enough money, she won't buy that dress.", alts: ["If she does not have enough money, she will not buy that dress."], viOrig: "Nếu cô ấy không có đủ tiền, cô ấy sẽ không mua chiếc váy đó.", viAns: "Nếu cô ấy không có đủ tiền, cô ấy sẽ không mua chiếc váy đó.", exp: "Động từ 'has' khi mượn trợ động từ 'doesn't' phải đưa về nguyên mẫu 'have': 'doesn't have'." },
+            { id: 184, type: 4, orig: "Unless we plant more trees, the air will be polluted.", prompt: "If we...", ans: "If we don't plant more trees, the air will be polluted.", alts: ["If we do not plant more trees, the air will be polluted."], viOrig: "Nếu chúng ta không trồng thêm cây, không khí sẽ bị ô nhiễm.", viAns: "Nếu chúng ta không trồng thêm cây, không khí sẽ bị ô nhiễm.", exp: "Unless we plant ➔ If we don't plant." },
+            { id: 185, type: 4, orig: "Unless you check your answers, you may make careless mistakes.", prompt: "If you...", ans: "If you don't check your answers, you may make careless mistakes.", alts: ["If you do not check your answers, you may make careless mistakes."], viOrig: "Nếu bạn không kiểm tra lại đáp án, bạn có thể mắc những lỗi bất cẩn.", viAns: "Nếu bạn không kiểm tra lại đáp án, bạn có thể mắc những lỗi bất cẩn.", exp: "Unless you check ➔ If you don't check." },
+            { id: 186, type: 4, orig: "Unless he takes the medicine, his fever won't go down.", prompt: "If he...", ans: "If he doesn't take the medicine, his fever won't go down.", alts: ["If he does not take the medicine, his fever will not go down."], viOrig: "Nếu anh ấy không uống thuốc, cơn sốt của anh ấy sẽ không hạ.", viAns: "Nếu anh ấy không uống thuốc, cơn sốt của anh ấy sẽ không hạ.", exp: "Chủ ngữ 'he' ➔ dùng 'doesn't take' (bỏ 's' ở 'takes')." },
+            { id: 187, type: 4, orig: "Unless you are sick, you must attend the class.", prompt: "If you...", ans: "If you aren't sick, you must attend the class.", alts: ["If you are not sick, you must attend the class."], viOrig: "Trừ khi bạn bị ốm, bạn phải tham gia lớp học.", viAns: "Nếu bạn không bị ốm, bạn phải tham gia lớp học.", exp: "Đổi 'are' thành 'aren't' trong mệnh đề If." },
+            { id: 188, type: 4, orig: "Unless Linda finishes her report, she can't go home.", prompt: "If Linda...", ans: "If Linda doesn't finish her report, she can't go home.", alts: ["If Linda does not finish her report, she cannot go home."], viOrig: "Nếu Linda không hoàn thành báo cáo, cô ấy không thể về nhà.", viAns: "Nếu Linda không hoàn thành báo cáo, cô ấy không thể về nhà.", exp: "Chủ ngữ 'Linda' số ít ➔ dùng 'doesn't finish' (bỏ 'es' ở 'finishes')." },
+            { id: 189, type: 4, orig: "Unless you write clearly, nobody will be able to read your handwriting.", prompt: "If you...", ans: "If you don't write clearly, nobody will be able to read your handwriting.", alts: ["If you do not write clearly, nobody will be able to read your handwriting."], viOrig: "Nếu bạn không viết rõ ràng, sẽ không ai đọc được chữ viết tay của bạn.", viAns: "Nếu bạn không viết rõ ràng, sẽ không ai đọc được chữ viết tay của bạn.", exp: "Unless you write ➔ If you don't write." },
+            { id: 190, type: 4, orig: "Unless it stops raining, the match will be canceled.", prompt: "If it...", ans: "If it doesn't stop raining, the match will be canceled.", alts: ["If it does not stop raining, the match will be canceled."], viOrig: "Nếu trời không tạnh mưa, trận đấu sẽ bị hủy.", viAns: "Nếu trời không tạnh mưa, trận đấu sẽ bị hủy.", exp: "Chủ ngữ 'it' ➔ dùng 'doesn't stop' (bỏ 's' ở 'stops')." },
+            { id: 191, type: 4, orig: "Unless you lock the door, someone might break into the house.", prompt: "If you...", ans: "If you don't lock the door, someone might break into the house.", alts: ["If you do not lock the door, someone might break into the house."], viOrig: "Nếu bạn không khóa cửa, ai đó có thể đột nhập vào nhà.", viAns: "Nếu bạn không khóa cửa, ai đó có thể đột nhập vào nhà.", exp: "Unless you lock ➔ If you don't lock." },
+            { id: 192, type: 4, orig: "Unless my brother helps me, I won't finish painting the room.", prompt: "If my brother...", ans: "If my brother doesn't help me, I won't finish painting the room.", alts: ["If my brother does not help me, I will not finish painting the room."], viOrig: "Nếu anh trai tôi không giúp tôi, tôi sẽ không sơn xong căn phòng.", viAns: "Nếu anh trai tôi không giúp tôi, tôi sẽ không sơn xong căn phòng.", exp: "Chủ ngữ 'my brother' số ít ➔ dùng 'doesn't help'." },
+            { id: 193, type: 4, orig: "Unless you eat breakfast, you won't have energy to study.", prompt: "If you...", ans: "If you don't eat breakfast, you won't have energy to study.", alts: ["If you do not eat breakfast, you will not have energy to study."], viOrig: "Nếu bạn không ăn sáng, bạn sẽ không có năng lượng để học tập.", viAns: "Nếu bạn không ăn sáng, bạn sẽ không có năng lượng để học tập.", exp: "Unless you eat ➔ If you don't eat." },
+            { id: 194, type: 4, orig: "Unless the company increases his salary, he will resign.", prompt: "If the company...", ans: "If the company doesn't increase his salary, he will resign.", alts: ["If the company does not increase his salary, he will resign."], viOrig: "Nếu công ty không tăng lương cho anh ấy, anh ấy sẽ từ chức.", viAns: "Nếu công ty không tăng lương cho anh ấy, anh ấy sẽ từ chức.", exp: "Chủ ngữ 'the company' số ít ➔ dùng 'doesn't increase'." },
+            { id: 195, type: 4, orig: "Unless you practice speaking, you won't improve your pronunciation.", prompt: "If you...", ans: "If you don't practice speaking, you won't improve your pronunciation.", alts: ["If you do not practice speaking, you will not improve your pronunciation."], viOrig: "Nếu bạn không luyện nói, bạn sẽ không cải thiện được phát âm.", viAns: "Nếu bạn không luyện nói, bạn sẽ không cải thiện được phát âm.", exp: "Unless you practice ➔ If you don't practice." },
+            { id: 196, type: 4, orig: "Unless she wears glasses, she can't see the screen.", prompt: "If she...", ans: "If she doesn't wear glasses, she can't see the screen.", alts: ["If she does not wear glasses, she cannot see the screen."], viOrig: "Nếu cô ấy không đeo kính, cô ấy không thể nhìn thấy màn hình.", viAns: "Nếu cô ấy không đeo kính, cô ấy không thể nhìn thấy màn hình.", exp: "Chủ ngữ 'she' ➔ dùng 'doesn't wear'." },
+            { id: 197, type: 4, orig: "Unless we book early, all the good seats will be taken.", prompt: "If we...", ans: "If we don't book early, all the good seats will be taken.", alts: ["If we do not book early, all the good seats will be taken."], viOrig: "Nếu chúng ta không đặt vé sớm, tất cả ghế đẹp sẽ bị lấy hết.", viAns: "Nếu chúng ta không đặt vé sớm, tất cả ghế đẹp sẽ bị lấy hết.", exp: "Unless we book ➔ If we don't book." },
+            { id: 198, type: 4, orig: "Unless he drives slowly, he will get a speeding ticket.", prompt: "If he...", ans: "If he doesn't drive slowly, he will get a speeding ticket.", alts: ["If he does not drive slowly, he will get a speeding ticket."], viOrig: "Nếu anh ấy không lái xe chậm, anh ấy sẽ bị phạt chạy quá tốc độ.", viAns: "Nếu anh ấy không lái xe chậm, anh ấy sẽ bị phạt chạy quá tốc độ.", exp: "Chủ ngữ 'he' ➔ dùng 'doesn't drive'." },
+            { id: 199, type: 4, orig: "Unless you apologize to your friend, she will stay angry.", prompt: "If you...", ans: "If you don't apologize to your friend, she will stay angry.", alts: ["If you do not apologize to your friend, she will stay angry."], viOrig: "Nếu bạn không xin lỗi bạn của mình, cô ấy sẽ tiếp tục giận.", viAns: "Nếu bạn không xin lỗi bạn của mình, cô ấy sẽ tiếp tục giận.", exp: "Unless you apologize ➔ If you don't apologize." },
+            { id: 200, type: 4, orig: "Unless they arrive before 7 PM, we will start the dinner.", prompt: "If they...", ans: "If they don't arrive before 7 PM, we will start the dinner.", alts: ["If they do not arrive before 7 PM, we will start the dinner."], viOrig: "Nếu họ không đến trước 7 giờ tối, chúng tôi sẽ bắt đầu bữa tối.", viAns: "Nếu họ không đến trước 7 giờ tối, chúng tôi sẽ bắt đầu bữa tối.", exp: "Unless they arrive ➔ If they don't arrive." }
+        ];
+
+        const TYPE_METADATA = {
+            1: {
+                name: "Dạng 1: OR → IF",
+                formula: "V1 / Don't V1 + O, or + S + will/can + V0  ➔  If + S + don't/doesn't (hoặc V0)..., S + will/can + V0"
+            },
+            2: {
+                name: "Dạng 2: OR → UNLESS",
+                formula: "V1 + O, or + S + will/can + V0  ➔  Unless + S + V(hiện tại đơn khẳng định), S + will/can + V0"
+            },
+            3: {
+                name: "Dạng 3: IF → UNLESS",
+                formula: "If + S + don't/doesn't + V0, S + will...  ➔  Unless + S + V(s/es), S + will... (Lưu ý: If khẳng định thì đổi vế sau sang phủ định)"
+            },
+            4: {
+                name: "Dạng 4: UNLESS → IF",
+                formula: "Unless + S + V(s/es), S + will...  ➔  If + S + don't/doesn't + V0, S + will..."
+            }
+        };
+
+        /**
+         * ============================================================================
+         * SMART DISTRACTOR & MCQ GENERATOR
+         * Generates 3 grammatically plausible distractors based on common E8 mistakes
+         * and deterministically shuffles options so A/B/C/D are evenly distributed.
+         * ============================================================================
+         */
+        function buildDistractors(item) {
+            const correct = item.ans;
+            const parts = correct.split(',');
+            const clause1 = parts[0] || "";
+            const clause2 = parts.slice(1).join(',') || "";
+            let d1 = "", d2 = "", d3 = "";
+
+            if (item.type === 1) {
+                // Mistake 1: Wrong polarity in If clause (e.g. "If you hurry up" instead of "If you don't hurry up" or vice versa)
+                if (clause1.includes("don't ")) {
+                    d1 = clause1.replace("don't ", "") + "," + clause2;
+                } else if (clause1.includes("aren't ")) {
+                    d1 = clause1.replace("aren't ", "are ") + "," + clause2;
+                } else {
+                    d1 = clause1.replace(/^If (you|we) /, "If $1 don't ") + "," + clause2;
+                }
+                // Mistake 2: Using "will" in the If-clause (very common student error)
+                d2 = clause1.replace(/^If (you|we) don't /, "If $1 won't ").replace(/^If (you|we) aren't /, "If $1 won't be ").replace(/^If (you|we) (?!won't)/, "If $1 will ") + "," + clause2;
+                // Mistake 3: Flipping polarity of main clause
+                if (clause2.includes(" will ")) {
+                    d3 = clause1 + "," + clause2.replace(" will ", " won't ");
+                } else if (clause2.includes(" won't ")) {
+                    d3 = clause1 + "," + clause2.replace(" won't ", " will ");
+                } else {
+                    d3 = clause1 + "," + clause2.replace(" may ", " may not ");
+                }
+            } else if (item.type === 2) {
+                // Mistake 1: Double negative after Unless ("Unless you don't...")
+                if (clause1.includes(" are ")) {
+                    d1 = clause1.replace(" are ", " aren't ") + "," + clause2;
+                } else {
+                    d1 = clause1.replace(/^Unless (you|we) /, "Unless $1 don't ") + "," + clause2;
+                }
+                // Mistake 2: Using "will" after Unless
+                d2 = clause1.replace(/^Unless (you|we) /, "Unless $1 will ") + "," + clause2;
+                // Mistake 3: Flipping main clause polarity
+                if (clause2.includes(" will ")) {
+                    d3 = clause1 + "," + clause2.replace(" will ", " won't ");
+                } else if (clause2.includes(" won't ")) {
+                    d3 = clause1 + "," + clause2.replace(" won't ", " will ");
+                } else {
+                    d3 = clause1 + "," + clause2.replace(" can't ", " can ").replace(" might ", " might not ").replace(" may ", " may not ");
+                }
+            } else if (item.type === 3) {
+                // Mistake 1: Keeping negative after Unless ("Unless it doesn't rain...")
+                d1 = item.orig.replace(/^If /, "Unless ");
+                // Mistake 2: Forgetting 3rd-person singular -s/-es or keeping base verb, OR wrong main clause
+                if (item.orig.includes("doesn't ") || item.orig.includes("don't ") || item.orig.includes("isn't ") || item.orig.includes("aren't ")) {
+                    // Flip main clause incorrectly
+                    if (clause2.includes(" will ")) {
+                        d2 = clause1 + "," + clause2.replace(" will ", " won't ");
+                    } else if (clause2.includes(" won't ")) {
+                        d2 = clause1 + "," + clause2.replace(" won't ", " will ");
+                    } else {
+                        d2 = clause1 + "," + clause2.replace(" can't ", " can ").replace(" can ", " can't ").replace(" may ", " may not ");
+                    }
+                    // Base verb without -s after Unless (e.g., "Unless it rain")
+                    d3 = item.orig.replace(/^If /, "Unless ").replace("doesn't ", "").replace("don't ", "").replace("isn't ", "is ").replace("aren't ", "are ");
+                    if (d3 === correct) {
+                        d3 = clause1.replace(/^Unless (\w+) /, "Unless $1 will ") + "," + clause2;
+                    }
+                } else {
+                    // Original If was affirmative: student forgets to negate main clause
+                    d2 = clause1 + "," + item.orig.split(',').slice(1).join(',');
+                    // Student puts don't/doesn't after Unless
+                    d3 = clause1.replace(/^Unless (\w+) /, "Unless $1 don't ") + "," + clause2;
+                }
+            } else if (item.type === 4) {
+                // Mistake 1: Forgetting negative in If-clause ("If it rains..." instead of "If it doesn't rain...")
+                d1 = item.orig.replace(/^Unless /, "If ");
+                // Mistake 2: Wrong auxiliary ("don't" instead of "doesn't" or keeping -s after doesn't: "If it doesn't rains")
+                if (clause1.includes("doesn't ")) {
+                    d2 = item.orig.replace(/^Unless (\w+) /, "If $1 doesn't ") + "," + clause2; // keeps -s!
+                    d3 = clause1.replace("doesn't ", "don't ") + "," + clause2; // uses don't for 3rd person!
+                } else if (clause1.includes("don't ")) {
+                    d2 = clause1.replace("don't ", "doesn't ") + "," + clause2;
+                    d3 = clause1.replace("don't ", "won't ") + "," + clause2;
+                } else {
+                    d2 = clause1.replace("aren't ", "don't be ").replace("isn't ", "doesn't be ") + "," + clause2;
+                    d3 = clause1 + "," + clause2.replace(" will ", " won't ").replace(" must ", " mustn't ").replace(" shouldn't ", " should ");
+                }
+            }
+
+            // Ensure all 3 distractors are unique and distinct from correct answer
+            const pool = [d1, d2, d3].map(s => s.replace(/\s+/g, ' ').trim());
+            const unique = [];
+            for (const cand of pool) {
+                if (cand && cand !== correct && !unique.includes(cand)) {
+                    unique.push(cand);
+                }
+            }
+            const fallbacks = [
+                correct.replace(/^If |^Unless /, "If not "),
+                correct.replace(" will ", " would ").replace(" won't ", " wouldn't "),
+                correct + " not"
+            ];
+            let fIdx = 0;
+            while (unique.length < 3) {
+                const fb = fallbacks[fIdx++] || (correct + " (sai cấu trúc)");
+                if (fb !== correct && !unique.includes(fb)) unique.push(fb);
+            }
+
+            // Deterministic balanced placement of correct answer (0, 1, 2, 3)
+            const allFour = [...unique];
+            const targetPos = (item.id * 7 + item.type) % 4;
+            allFour.splice(targetPos, 0, correct);
+            return {
+                options: allFour,
+                correctIndex: targetPos
+            };
+        }
+
+        // Enrich all 200 items with generated MCQs
+        const QUESTION_BANK = RAW_ITEMS.map(item => {
+            const mcq = buildDistractors(item);
+            return {
+                ...item,
+                options: mcq.options,
+                correctIndex: mcq.correctIndex
+            };
+        });
+
+        /**
+         * ============================================================================
+         * APPLICATION STATE & PERSISTENCE (sessionStorage)
+         * ============================================================================
+         */
+        const STORAGE_KEY = "e8_rewrite_master_state_v1";
+
+        let state = {
+            mode: "MCQ",         // "MCQ" | "WRITE"
+            category: "ALL",     // "ALL" | "1" | "2" | "3" | "4" | "REVIEW"
+            currentPos: 0,       // index within filtered list
+            // records[id] = { mcqSelected: number|null, mcqCorrect: bool|null, writeText: string, writeStatus: 'correct'|'wrong'|'sample'|null }
+            records: {}
+        };
+
+        function loadState() {
+            try {
+                const saved = sessionStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Could not load session state", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Could not save session state", e);
+            }
+        }
+
+        function getFilteredQuestions() {
+            if (state.category === "ALL") return QUESTION_BANK;
+            if (state.category === "REVIEW") {
+                const unmastered = QUESTION_BANK.filter(q => {
+                    const rec = state.records[q.id];
+                    if (!rec) return true;
+                    return state.mode === "MCQ" ? rec.mcqCorrect !== true : rec.writeStatus !== "correct";
+                });
+                return unmastered.length > 0 ? unmastered : QUESTION_BANK;
+            }
+            const t = parseInt(state.category, 10);
+            return QUESTION_BANK.filter(q => q.type === t);
+        }
+
+        /**
+         * ============================================================================
+         * SMART WRITING EVALUATOR (Flexible grammar & semantic equivalence)
+         * ============================================================================
+         */
+        function normalizeSentence(str) {
+            return str
+                .toLowerCase()
+                .replace(/[’‘]/g, "'")
+                .replace(/\bdon't\b/g, "do not")
+                .replace(/\bdoesn't\b/g, "does not")
+                .replace(/\bwon't\b/g, "will not")
+                .replace(/\bcan't\b/g, "cannot")
+                .replace(/\bcannot\b/g, "cannot")
+                .replace(/\baren't\b/g, "are not")
+                .replace(/\bisn't\b/g, "is not")
+                .replace(/\bshouldn't\b/g, "should not")
+                .replace(/\bmustn't\b/g, "must not")
+                .replace(/\bwouldn't\b/g, "would not")
+                .replace(/\bi'll\b/g, "i will")
+                .replace(/\byou'll\b/g, "you will")
+                .replace(/\bhe'll\b/g, "he will")
+                .replace(/\bshe'll\b/g, "she will")
+                .replace(/\bwe'll\b/g, "we will")
+                .replace(/\bthey'll\b/g, "they will")
+                .replace(/[.,!?;:]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function evaluateWriting(userRaw, item) {
+            const normUser = normalizeSentence(userRaw);
+            if (!normUser) {
+                return { status: "empty", message: "Bạn chưa nhập câu trả lời!" };
+            }
+
+            // Collect all valid normalized forms (standard + alts + reversed clause order!)
+            const validForms = [item.ans, ...(item.alts || [])];
+            
+            // Also generate reversed-clause valid equivalents: "Clause1, Clause2" <-> "Clause2 Clause1"
+            const expandedValid = new Set();
+            validForms.forEach(v => {
+                expandedValid.add(normalizeSentence(v));
+                const commaIdx = v.indexOf(",");
+                if (commaIdx !== -1) {
+                    const c1 = v.slice(0, commaIdx).trim();
+                    const c2 = v.slice(commaIdx + 1).trim();
+                    const reversed = `${c2} ${c1.charAt(0).toLowerCase() + c1.slice(1)}`;
+                    expandedValid.add(normalizeSentence(reversed));
+                }
+            });
+
+            if (expandedValid.has(normUser)) {
+                return { status: "correct", message: "Chính xác! Câu viết lại của bạn hoàn toàn đúng ngữ pháp và ý nghĩa." };
+            }
+
+            // Diagnostic feedback for common errors
+            let errorHint = "Câu viết lại chưa khớp cấu trúc chuẩn. Hãy kiểm tra lại thì động từ, thể khẳng định/phủ định hoặc từ nối.";
+            
+            if (item.type === 2 || item.type === 3) {
+                if (/\bunless\b.*\b(do not|does not|is not|are not)\b/.test(normUser)) {
+                    errorHint = "Lỗi ngữ pháp: Sau 'Unless' không dùng dạng phủ định (don't / doesn't / isn't / aren't) vì bản thân Unless đã mang nghĩa phủ định.";
+                } else if (/\bunless\b.*\bwill\b/.test(normUser)) {
+                    errorHint = "Lỗi thì động từ: Không dùng 'will' trong mệnh đề chứa 'Unless', hãy chia động từ ở thì hiện tại đơn.";
+                }
+            } else if (item.type === 1 || item.type === 4) {
+                if (/\bif\b.*\bwill\b/.test(normUser)) {
+                    errorHint = "Lỗi thì động từ: Không dùng 'will' trong mệnh đề 'If', hãy chia động từ ở thì hiện tại đơn.";
+                } else if ((item.type === 4) && !normUser.includes("not")) {
+                    errorHint = "Thiếu phủ định: Khi chuyển từ 'Unless' sang 'If', bạn cần chuyển mệnh đề điều kiện sang thể phủ định (don't / doesn't / isn't / aren't).";
+                }
+            }
+
+            return { status: "wrong", message: errorHint };
+        }
+
+        /**
+         * ============================================================================
+         * UI RENDERING & INTERACTION
+         * ============================================================================
+         */
+        function renderQuestion() {
+            const list = getFilteredQuestions();
+            if (state.currentPos >= list.length) state.currentPos = 0;
+            if (state.currentPos < 0) state.currentPos = 0;
+
+            const q = list[state.currentPos];
+            const rec = state.records[q.id] || {};
+            const meta = TYPE_METADATA[q.type];
+
+            // Header & Progress
+            document.getElementById("typeBadge").textContent = meta.name;
+            document.getElementById("qIndexDisplay").textContent = state.currentPos + 1;
+            document.getElementById("qTotalDisplay").textContent = list.length;
+            const pct = Math.round(((state.currentPos + 1) / list.length) * 100);
+            document.getElementById("progressBar").style.width = `${pct}%`;
+
+            // Formula Drawer Content
+            document.getElementById("formulaTitle").textContent = `Công thức ${meta.name}:`;
+            document.getElementById("formulaRule").textContent = meta.formula;
+            document.getElementById("hintTranslation").textContent = q.viOrig;
+
+            // Question Card
+            document.getElementById("originalSentence").textContent = `${q.id}. ${q.orig}`;
+            document.getElementById("promptKeyword").textContent = q.prompt;
+
+            // Mode Styling
+            const btnMCQ = document.getElementById("btnModeMCQ");
+            const btnWrite = document.getElementById("btnModeWrite");
+            const mcqBox = document.getElementById("mcqContainer");
+            const writeBox = document.getElementById("writeContainer");
+
+            if (state.mode === "MCQ") {
+                btnMCQ.className = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm";
+                btnWrite.className = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+                mcqBox.classList.remove("hidden");
+                writeBox.classList.add("hidden");
+                renderMCQOptions(q, rec);
+            } else {
+                btnWrite.className = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all bg-blue-600 text-white shadow-sm";
+                btnMCQ.className = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+                writeBox.classList.remove("hidden");
+                mcqBox.classList.add("hidden");
+                renderWriteArea(q, rec);
+            }
+
+            // Navigation Buttons
+            document.getElementById("btnBack").disabled = state.currentPos === 0;
+            document.getElementById("btnNext").disabled = state.currentPos === list.length - 1;
+
+            updateHeaderStats();
+        }
+
+        function renderMCQOptions(q, rec) {
+            const container = document.getElementById("mcqContainer");
+            container.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+            const isAnswered = rec.mcqSelected !== undefined && rec.mcqSelected !== null;
+
+            q.options.forEach((optText, idx) => {
+                const div = document.createElement("div");
+                let stateClass = "";
+                let iconHtml = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-display font-black text-sm flex items-center justify-center shrink-0 border border-slate-300">${letters[idx]}</span>`;
+
+                if (isAnswered) {
+                    div.classList.add("locked");
+                    if (idx === q.correctIndex) {
+                        stateClass = "correct";
+                        iconHtml = `<span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-display font-black text-sm flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
+                    } else if (idx === rec.mcqSelected && idx !== q.correctIndex) {
+                        stateClass = "wrong";
+                        iconHtml = `<span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-display font-black text-sm flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+                    }
+                }
+
+                div.className = `option-card p-3 sm:p-3.5 flex items-center gap-3 ${stateClass} ${isAnswered ? 'locked' : ''}`;
+                div.innerHTML = `
+                    ${iconHtml}
+                    <span class="font-semibold text-sm sm:text-base leading-snug">${optText}</span>
+                `;
+
+                if (!isAnswered) {
+                    div.onclick = () => selectMCQOption(idx);
+                }
+                container.appendChild(div);
+            });
+
+            // Show or hide feedback panel
+            if (isAnswered) {
+                const isRight = rec.mcqSelected === q.correctIndex;
+                showFeedback(
+                    isRight,
+                    isRight ? "Chính xác! Bạn đã chọn đúng đáp án." : `Chưa chính xác! Bạn đã chọn phương án ${letters[rec.mcqSelected]}, đáp án đúng là ${letters[q.correctIndex]}.`,
+                    q
+                );
+            } else {
+                hideFeedback();
+            }
+        }
+
+        function selectMCQOption(idx) {
+            const list = getFilteredQuestions();
+            const q = list[state.currentPos];
+            if (!state.records[q.id]) state.records[q.id] = {};
+            state.records[q.id].mcqSelected = idx;
+            state.records[q.id].mcqCorrect = (idx === q.correctIndex);
+            saveState();
+            renderQuestion();
+        }
+
+        function renderWriteArea(q, rec) {
+            const input = document.getElementById("writeInput");
+            const btnRetry = document.getElementById("btnRetryWrite");
+            input.value = rec.writeText || "";
+
+            if (rec.writeStatus === "correct") {
+                input.disabled = true;
+                btnRetry.classList.remove("hidden");
+                showFeedback(true, "Chính xác! Câu viết lại của bạn đạt yêu cầu ngữ pháp và ý nghĩa.", q);
+            } else if (rec.writeStatus === "wrong") {
+                input.disabled = false;
+                btnRetry.classList.remove("hidden");
+                showFeedback(false, rec.writeMsg || "Câu trả lời chưa chính xác, hãy xem giải thích bên dưới và thử lại!", q);
+            } else if (rec.writeStatus === "sample") {
+                input.disabled = false;
+                btnRetry.classList.remove("hidden");
+                showFeedback(false, "Đáp án mẫu tham khảo được hiển thị bên dưới. Bạn có thể tự luyện viết lại!", q);
+            } else {
+                input.disabled = false;
+                btnRetry.classList.add("hidden");
+                hideFeedback();
+            }
+        }
+
+        function checkCurrentAnswer() {
+            const list = getFilteredQuestions();
+            const q = list[state.currentPos];
+
+            if (state.mode === "MCQ") {
+                const rec = state.records[q.id];
+                if (!rec || rec.mcqSelected === undefined || rec.mcqSelected === null) {
+                    showToast("Hãy chạm chọn một phương án A, B, C hoặc D trước khi bấm CHECK!");
+                } else {
+                    // Already checked immediately on tap; pulse feedback panel
+                    document.getElementById("feedbackPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+                return;
+            }
+
+            // Writing mode evaluation
+            const userVal = document.getElementById("writeInput").value;
+            const evalRes = evaluateWriting(userVal, q);
+            if (evalRes.status === "empty") {
+                showToast(evalRes.message);
+                document.getElementById("writeInput").focus();
+                return;
+            }
+
+            if (!state.records[q.id]) state.records[q.id] = {};
+            state.records[q.id].writeText = userVal;
+            state.records[q.id].writeStatus = evalRes.status;
+            state.records[q.id].writeMsg = evalRes.message;
+            saveState();
+            renderQuestion();
+        }
+
+        function retryCurrentQuestion() {
+            const list = getFilteredQuestions();
+            const q = list[state.currentPos];
+            if (state.records[q.id]) {
+                if (state.mode === "MCQ") {
+                    delete state.records[q.id].mcqSelected;
+                    delete state.records[q.id].mcqCorrect;
+                } else {
+                    state.records[q.id].writeText = "";
+                    delete state.records[q.id].writeStatus;
+                    delete state.records[q.id].writeMsg;
+                }
+                saveState();
+            }
+            renderQuestion();
+            if (state.mode === "WRITE") {
+                document.getElementById("writeInput").focus();
+            }
+        }
+
+        function revealSampleAnswer() {
+            const list = getFilteredQuestions();
+            const q = list[state.currentPos];
+            if (!state.records[q.id]) state.records[q.id] = {};
+            state.records[q.id].writeText = document.getElementById("writeInput").value;
+            if (state.records[q.id].writeStatus !== "correct") {
+                state.records[q.id].writeStatus = "sample";
+            }
+            saveState();
+            renderQuestion();
+        }
+
+        function showFeedback(isCorrect, detailMsg, q) {
+            const panel = document.getElementById("feedbackPanel");
+            const banner = document.getElementById("feedbackBanner");
+            const icon = document.getElementById("feedbackIcon");
+            const title = document.getElementById("feedbackTitle");
+            const errDetail = document.getElementById("feedbackErrorDetail");
+
+            panel.classList.remove("hidden");
+
+            if (isCorrect) {
+                banner.className = "rounded-2xl p-3.5 mb-3 border-2 bg-emerald-50 border-emerald-400 text-emerald-950";
+                icon.className = "fa-solid fa-circle-check text-emerald-600 text-xl";
+                title.textContent = "Tuyệt vời! Chính xác";
+                errDetail.classList.add("hidden");
+            } else {
+                banner.className = "rounded-2xl p-3.5 mb-3 border-2 bg-rose-50 border-rose-400 text-rose-950";
+                icon.className = "fa-solid fa-circle-exclamation text-rose-600 text-xl";
+                title.textContent = "Cần lưu ý / Chưa chính xác";
+                errDetail.textContent = detailMsg;
+                errDetail.classList.remove("hidden");
+            }
+
+            document.getElementById("correctFullAnswer").textContent = q.ans;
+            if (q.alts && q.alts.length > 0) {
+                document.getElementById("altAnswersBox").classList.remove("hidden");
+                document.getElementById("altAnswersText").textContent = q.alts.join(" / ");
+            } else {
+                document.getElementById("altAnswersBox").classList.add("hidden");
+            }
+
+            document.getElementById("fbFormula").textContent = TYPE_METADATA[q.type].formula;
+            document.getElementById("fbExplanation").textContent = q.exp;
+            document.getElementById("fbTransOrig").textContent = q.viOrig;
+            document.getElementById("fbTransNew").textContent = q.viAns;
+        }
+
+        function hideFeedback() {
+            document.getElementById("feedbackPanel").classList.add("hidden");
+        }
+
+        /**
+         * ============================================================================
+         * NAVIGATION & MODE CONTROLS
+         * ============================================================================
+         */
+        function setMode(newMode) {
+            state.mode = newMode;
+            saveState();
+            renderQuestion();
+        }
+
+        function changeCategory(newCat) {
+            state.category = newCat;
+            state.currentPos = 0;
+            saveState();
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (state.currentPos > 0) {
+                state.currentPos--;
+                saveState();
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const list = getFilteredQuestions();
+            if (state.currentPos < list.length - 1) {
+                state.currentPos++;
+                saveState();
+                renderQuestion();
+            }
+        }
+
+        function toggleFormulaDrawer() {
+            const drawer = document.getElementById("formulaDrawer");
+            drawer.classList.toggle("hidden");
+        }
+
+        function openReviewIncorrect() {
+            const unmastered = QUESTION_BANK.filter(q => {
+                const rec = state.records[q.id];
+                if (!rec) return true;
+                return state.mode === "MCQ" ? rec.mcqCorrect !== true : rec.writeStatus !== "correct";
+            });
+            if (unmastered.length === 0) {
+                showToast("Chúc mừng! Bạn đã hoàn thành chính xác tất cả 200 câu ở chế độ này!");
+                return;
+            }
+            // Add REVIEW option dynamically if not present
+            const sel = document.getElementById("categorySelect");
+            if (!sel.querySelector('option[value="REVIEW"]')) {
+                const opt = document.createElement("option");
+                opt.value = "REVIEW";
+                opt.textContent = `Ôn câu sai / chưa làm (${unmastered.length} câu)`;
+                sel.appendChild(opt);
+            } else {
+                sel.querySelector('option[value="REVIEW"]').textContent = `Ôn câu sai / chưa làm (${unmastered.length} câu)`;
+            }
+            sel.value = "REVIEW";
+            changeCategory("REVIEW");
+        }
+
+        /**
+         * ============================================================================
+         * STATISTICS & QUESTION MAP MODAL
+         * ============================================================================
+         */
+        function computeStats() {
+            let done = 0, correct = 0, wrong = 0;
+            const byType = {
+                1: { total: 50, done: 0, correct: 0 },
+                2: { total: 50, done: 0, correct: 0 },
+                3: { total: 50, done: 0, correct: 0 },
+                4: { total: 50, done: 0, correct: 0 }
+            };
+
+            QUESTION_BANK.forEach(q => {
+                const rec = state.records[q.id];
+                if (!rec) return;
+                if (state.mode === "MCQ") {
+                    if (rec.mcqSelected !== undefined && rec.mcqSelected !== null) {
+                        done++;
+                        byType[q.type].done++;
+                        if (rec.mcqCorrect) {
+                            correct++;
+                            byType[q.type].correct++;
+                        } else {
+                            wrong++;
+                        }
+                    }
+                } else {
+                    if (rec.writeStatus === "correct" || rec.writeStatus === "wrong" || rec.writeStatus === "sample") {
+                        done++;
+                        byType[q.type].done++;
+                        if (rec.writeStatus === "correct") {
+                            correct++;
+                            byType[q.type].correct++;
+                        } else {
+                            wrong++;
+                        }
+                    }
+                }
+            });
+
+            return { done, correct, wrong, unmastered: 200 - correct, byType };
+        }
+
+        function updateHeaderStats() {
+            const st = computeStats();
+            document.getElementById("headerScoreBadge").textContent = `${st.correct}/200`;
+            document.getElementById("unmasteredCount").textContent = st.unmastered;
+        }
+
+        function openStatsModal() {
+            const st = computeStats();
+            document.getElementById("statDone").textContent = `${st.done}/200`;
+            document.getElementById("statCorrect").textContent = st.correct;
+            document.getElementById("statWrong").textContent = st.wrong;
+            const acc = st.done > 0 ? Math.round((st.correct / st.done) * 100) : 0;
+            document.getElementById("statAccuracy").textContent = `${acc}%`;
+
+            // Breakdown list
+            const bdContainer = document.getElementById("typeBreakdownList");
+            bdContainer.innerHTML = "";
+            [1, 2, 3, 4].forEach(t => {
+                const info = st.byType[t];
+                const pct = Math.round((info.correct / info.total) * 100);
+                bdContainer.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1">
+                            <span>${TYPE_METADATA[t].name}</span>
+                            <span class="text-emerald-600">${info.correct}/${info.total} đúng</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            renderQuestionGrid("ALL");
+            document.getElementById("statsModal").classList.remove("hidden");
+        }
+
+        function closeStatsModal() {
+            document.getElementById("statsModal").classList.add("hidden");
+        }
+
+        function renderQuestionGrid(filter) {
+            const grid = document.getElementById("questionGrid");
+            grid.innerHTML = "";
+
+            QUESTION_BANK.forEach(q => {
+                const rec = state.records[q.id] || {};
+                let status = "TODO"; // TODO | CORRECT | WRONG
+                if (state.mode === "MCQ") {
+                    if (rec.mcqCorrect === true) status = "CORRECT";
+                    else if (rec.mcqCorrect === false) status = "WRONG";
+                } else {
+                    if (rec.writeStatus === "correct") status = "CORRECT";
+                    else if (rec.writeStatus === "wrong" || rec.writeStatus === "sample") status = "WRONG";
+                }
+
+                if (filter === "WRONG" && status !== "WRONG") return;
+                if (filter === "TODO" && status !== "TODO") return;
+
+                let pillStyle = "bg-white border-slate-300 text-slate-600 hover:border-blue-500";
+                if (status === "CORRECT") pillStyle = "bg-emerald-500 border-emerald-600 text-white";
+                if (status === "WRONG") pillStyle = "bg-rose-500 border-rose-600 text-white";
+
+                const btn = document.createElement("button");
+                btn.className = `py-1.5 rounded-lg border text-xs font-extrabold transition ${pillStyle}`;
+                btn.textContent = q.id;
+                btn.onclick = () => jumpToQuestionId(q.id);
+                grid.appendChild(btn);
+            });
+        }
+
+        function jumpToQuestionId(qId) {
+            state.category = "ALL";
+            document.getElementById("categorySelect").value = "ALL";
+            const idx = QUESTION_BANK.findIndex(q => q.id === qId);
+            state.currentPos = idx >= 0 ? idx : 0;
+            saveState();
+            closeStatsModal();
+            renderQuestion();
+        }
+
+        /**
+         * ============================================================================
+         * CUSTOM DIALOGS (Replaces native alert/confirm)
+         * ============================================================================
+         */
+        function showToast(msg) {
+            const dlg = document.getElementById("customDialog");
+            document.getElementById("dialogIcon").className = "w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-2xl";
+            document.getElementById("dialogIcon").innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+            document.getElementById("dialogTitle").textContent = "Thông báo";
+            document.getElementById("dialogMessage").textContent = msg;
+            document.getElementById("dialogButtons").innerHTML = `
+                <button onclick="closeDialog()" class="btn-3d btn-blue px-6 py-2 rounded-xl text-sm font-extrabold">Đã hiểu</button>
+            `;
+            dlg.classList.remove("hidden");
+        }
+
+        function confirmRestart() {
+            const dlg = document.getElementById("customDialog");
+            document.getElementById("dialogIcon").className = "w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-2xl";
+            document.getElementById("dialogIcon").innerHTML = `<i class="fa-solid fa-rotate-left"></i>`;
+            document.getElementById("dialogTitle").textContent = "Làm lại từ đầu?";
+            document.getElementById("dialogMessage").textContent = "Toàn bộ tiến độ và điểm số trong phiên học hiện tại sẽ được đặt lại về 0.";
+            document.getElementById("dialogButtons").innerHTML = `
+                <button onclick="closeDialog()" class="btn-3d btn-white px-4 py-2 rounded-xl text-sm font-extrabold">Hủy</button>
+                <button onclick="executeRestart()" class="btn-3d btn-coral px-5 py-2 rounded-xl text-sm font-extrabold">Đồng ý làm lại</button>
+            `;
+            dlg.classList.remove("hidden");
+        }
+
+        function executeRestart() {
+            state.records = {};
+            state.currentPos = 0;
+            if (state.category === "REVIEW") {
+                state.category = "ALL";
+                document.getElementById("categorySelect").value = "ALL";
+            }
+            saveState();
+            closeDialog();
+            closeStatsModal();
+            renderQuestion();
+        }
+
+        function closeDialog() {
+            document.getElementById("customDialog").classList.add("hidden");
+        }
+
+        // Allow Enter key in Writing textarea to trigger CHECK
+        document.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            const sel = document.getElementById("categorySelect");
+            if (state.category !== "REVIEW") {
+                sel.value = state.category;
+            } else {
+                state.category = "ALL";
+                sel.value = "ALL";
+            }
+
+            const writeInput = document.getElementById("writeInput");
+            writeInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    checkCurrentAnswer();
+                }
+            });
+
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
